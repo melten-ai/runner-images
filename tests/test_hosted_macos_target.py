@@ -8,8 +8,23 @@ import pytest
 resolve = runpy.run_path(str(Path("scripts/hosted-macos-target.py")))["resolve"]
 
 
-@pytest.mark.parametrize("matches", [0, 1, 2])
-def test_hosted_major_selects_exactly_one_immutable_base(monkeypatch, matches):
+@pytest.mark.parametrize(
+    ("matches", "digest_matches", "tart", "error"),
+    [
+        (0, True, True, "Expected one Cirrus base"),
+        (2, True, True, "Expected one Cirrus base"),
+        (1, False, True, "Unexpected OCI digest"),
+        (1, True, False, "Expected a Tart VM manifest"),
+        (1, True, True, None),
+    ],
+)
+def test_hosted_major_selects_exactly_one_immutable_base(
+    monkeypatch, matches, digest_matches, tart, error
+):
+    layer = "application/vnd.cirruslabs.tart.config.v1" if tart else "other"
+    manifest = json.dumps({"layers": [{"mediaType": layer}]}).encode()
+    digest = hashlib.sha256(manifest).hexdigest()
+
     def request(url, headers=None):
         if url.endswith("commits/main"):
             return b'{"sha":"revision"}', {}
@@ -29,15 +44,16 @@ def test_hosted_major_selects_exactly_one_immutable_base(monkeypatch, matches):
         if "/token?" in url:
             return b'{"token":"token"}', {}
         assert "/macos-os0-base/manifests/latest" in url
-        return b"oci", {
-            "Docker-Content-Digest": "sha256:" + hashlib.sha256(b"oci").hexdigest()
+        return manifest, {
+            "Docker-Content-Digest": "sha256:"
+            + (digest if digest_matches else "0" * 64)
         }
 
     monkeypatch.setitem(resolve.__globals__, "get", request)
-    if matches == 1:
+    if error is None:
         result = resolve("27.1")
         assert result["major"] == 27
-        assert result["base"].endswith(hashlib.sha256(b"oci").hexdigest())
+        assert result["base"].endswith(digest)
     else:
-        with pytest.raises(ValueError, match="Expected one Cirrus base"):
+        with pytest.raises(ValueError, match=error):
             resolve("27.1")
