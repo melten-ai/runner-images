@@ -176,3 +176,11 @@ Install ShellCheck and shfmt with your system package manager. The gate runs for
 The issue command can notify a host-local image consumer after it reads a published release receipt from `origin/main`. Register a JSON command array at `${XDG_CONFIG_HOME:-~/.config}/runner-images/melten-ai/<profile>/after-release.json`, for example `["/absolute/path/to/example-consumer"]`. The command receives the absolute qualification-bundle directory as its last argument. Arguments are passed directly, without a shell. No consumer configuration or credentials are committed here.
 
 This callback also runs for an already published matching image, so registering later or repeating a failed adoption does not require another build. A callback failure fails the local command and leaves its journal unfinished. The public rebuild issue tracks image publication and closes after verified release publication; private consumer adoption is recorded by that consumer. Without a registered callback the command only publishes the image and never changes a fleet.
+
+The hosted reference workflow also observes the ARM64 `macos-latest` guest OS,
+matches its major to the Cirrus vanilla template's Apple restore image, and
+resolves the corresponding base image by OCI digest. Successful main runs
+publish `snapshots/github-hosted/hosted-macos-target.json` and update [the permanent target
+issue](https://github.com/melten-ai/runner-images/issues/24). An unavailable
+or ambiguous base leaves the previous target in place. Local consumers qualify
+the new image before adopting it.
