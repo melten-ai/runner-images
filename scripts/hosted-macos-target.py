@@ -58,6 +58,11 @@ def resolve(version):
     digest = "sha256:" + hashlib.sha256(manifest).hexdigest()
     if headers.get("Docker-Content-Digest") != digest:
         raise ValueError("Unexpected OCI digest")
+    if not any(
+        layer["mediaType"] == "application/vnd.cirruslabs.tart.config.v1"
+        for layer in json.loads(manifest)["layers"]
+    ):
+        raise ValueError("Expected a Tart VM manifest")
     return {"major": major, "base": f"ghcr.io/{image}@{digest}"}
 
 
