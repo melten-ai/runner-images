@@ -5,33 +5,36 @@ inventory=snapshots/github-hosted/hosted-macos-latest-inventory.json
 baseline=${GITHUB_SHA:?The source revision of the observation is required}
 gh auth setup-git
 git rev-parse --verify "$baseline^{commit}" >/dev/null
-observed_major=$(jq -r '.major' "$1")
+observed_major=$(jq -er '.major | numbers | select(. > 0 and . == floor)' "$1")
 # Publish only against the observations visible to the collecting workflow.
 for attempt in 1 2 3; do
 	git fetch origin main
 	git switch --detach origin/main
 	if [[ -f $path ]]; then
-		current_major=$(jq -r '.major' "$path")
+		current_major=$(jq -er '.major | numbers | select(. > 0 and . == floor)' "$path")
 		if ((current_major > observed_major)); then
 			echo "A newer hosted major is already recorded."
 			break
 		fi
-		# An upgrade can cross refreshes of an older major, but must also
-		# respect a later withdrawal even when the current files match again.
-		history=$(git rev-list --first-parent "$baseline..HEAD" -- "$path" "$inventory")
-		for revision in $history; do
-			recorded_major=$(git show "$revision:$path" | jq -er '.major')
-			if ((recorded_major >= observed_major)); then
-				echo "A newer observation or rollback supersedes this artifact."
-				break 2
+	fi
+	# Only publisher commits for a lower major may be crossed. An operator
+	# change, including reverting the first publication, supersedes the artifact.
+	history=$(git log --first-parent --format='%H %(trailers:key=Hosted-Mac-Major,valueonly,separator=%x2C)' "$baseline..HEAD" -- "$path" "$inventory")
+	if [[ -n $history ]]; then
+		while read -r _ published_major; do
+			if [[ $published_major =~ ^[1-9][0-9]*$ ]] && ((published_major < observed_major)); then
+				continue
 			fi
-		done
+			echo "A later publication or operator change supersedes this artifact."
+			[[ -f $path ]] || exit 0
+			break 2
+		done <<<"$history"
 	fi
 	cp "$1" "$path"
 	cp "$(dirname "$1")/latest-inventory.json" "$inventory"
 	git add -- "$path" "$inventory"
 	if git diff --cached --quiet; then break; fi
-	git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record the observed macos-latest base image'
+	git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record the observed macos-latest base image' -m "Hosted-Mac-Major: $observed_major"
 	if git push origin HEAD:main; then break; fi
 	[[ $attempt != 3 ]] || exit 1
 done
