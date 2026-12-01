@@ -182,5 +182,7 @@ matches its major to the Cirrus vanilla template's Apple restore image, and
 resolves the corresponding base image by OCI digest. Successful main runs
 publish `snapshots/github-hosted/hosted-macos-target.json` and update [the permanent target
 issue](https://github.com/melten-ai/runner-images/issues/24). An unavailable
-or ambiguous base leaves the previous target in place. Local consumers qualify
-the new image before adopting it.
+or ambiguous base leaves the previous target in place. The target records the
+expected guest major from the recipe. Cirrus publishes the base under each
+codename with a `latest` tag. Consumers boot the pinned digest and verify its
+actual guest version before adopting it.
