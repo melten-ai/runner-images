@@ -48,14 +48,21 @@ esac
     def git(*args, cwd=tmp_path):
         return subprocess.check_output(["git", *args], cwd=cwd, env=env, text=True)
 
-    def publish(major):
+    def publish(major, digest=None, observed_at=None):
+        generation = major if digest is None else digest
         item = {
             "major": major,
-            "base": f"ghcr.io/cirruslabs/macos-fixture-base@sha256:{major:064x}",
+            "base": f"ghcr.io/cirruslabs/macos-fixture-base@sha256:{generation:064x}",
         }
         topic.write_text(json.dumps(item))
-        (source / "latest-inventory.json").write_text(json.dumps({"major": major}))
-        subprocess.run(["bash", PUBLISH, topic], cwd=work, env=env, check=True)
+        (source / "latest-inventory.json").write_text(json.dumps({"id": generation}))
+        baseline = observed_at or git("rev-parse", "main", cwd=remote).strip()
+        subprocess.run(
+            ["bash", PUBLISH, topic],
+            cwd=work,
+            env={**env, "GITHUB_SHA": baseline},
+            check=True,
+        )
         return item
 
     git("init", "--bare", "-b", "main", str(remote))
@@ -84,3 +91,13 @@ esac
         publish(major)
         assert git("rev-parse", "main", cwd=remote).strip() == revision
     assert Path(f"{issue}.calls").read_text().splitlines() == ["patch"]
+
+    # A retry retains its original source revision and old observation.
+    old_baseline = revision
+    expected = publish(27, digest=28)
+    current = git("rev-parse", "main", cwd=remote).strip()
+    issue.write_text("outdated")
+    publish(27, observed_at=old_baseline)
+    assert git("rev-parse", "main", cwd=remote).strip() == current
+    assert expected["base"] in issue.read_text()
+    assert f"Target revision: `{current}`" in issue.read_text()
