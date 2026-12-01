@@ -7,7 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "30 0 * * *"
+    # Collect fixed-label inventories every day. Sunday also checks macos-latest.
+    - cron: "30 0 * * 1-6"
+    - cron: "30 0 * * 0"
 permissions:
   contents: read
 jobs:
@@ -63,7 +65,7 @@ jobs:
           gh auth setup-git --hostname github.com
           bash scripts/commit-snapshots.sh "$OBSERVATIONS" main
   latest-macos:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 0 * * 0'
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
