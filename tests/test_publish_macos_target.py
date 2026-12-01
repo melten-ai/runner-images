@@ -113,3 +113,21 @@ esac
     upgraded = publish(28, observed_at=old_baseline)
     assert upgraded["base"] in issue.read_text()
     assert json.loads(git("show", f"main:{TARGET}", cwd=remote)) == upgraded
+
+    # Replaying the original observation must honor a subsequent Git rollback.
+    git(
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=test@example.org",
+        "revert",
+        "--no-edit",
+        "HEAD",
+        cwd=work,
+    )
+    git("push", "origin", "HEAD:main", cwd=work)
+    reverted = git("rev-parse", "main", cwd=remote).strip()
+    publish(28, observed_at=old_baseline)
+    assert git("rev-parse", "main", cwd=remote).strip() == reverted
+    assert f"Target revision: `{reverted}`" in issue.read_text()
+    assert restored["base"] in issue.read_text()
