@@ -101,3 +101,15 @@ esac
     assert git("rev-parse", "main", cwd=remote).strip() == current
     assert expected["base"] in issue.read_text()
     assert f"Target revision: `{current}`" in issue.read_text()
+
+    # A same-major rollback can restore the original bytes at a newer commit.
+    restored = publish(27)
+    rollback = git("rev-parse", "main", cwd=remote).strip()
+    publish(27, digest=28, observed_at=old_baseline)
+    assert git("rev-parse", "main", cwd=remote).strip() == rollback
+    assert restored["base"] in issue.read_text()
+
+    # A concurrent update within 27 cannot supersede the observation of 28.
+    upgraded = publish(28, observed_at=old_baseline)
+    assert upgraded["base"] in issue.read_text()
+    assert json.loads(git("show", f"main:{TARGET}", cwd=remote)) == upgraded
