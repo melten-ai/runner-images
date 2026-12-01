@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import platform
 import re
 import subprocess
 from pathlib import Path
@@ -61,6 +62,8 @@ def resolve(version):
 
 
 if __name__ == "__main__":
+    if platform.machine() != "arm64":
+        raise SystemExit("Expected the standard hosted ARM64 macOS runner")
     version = subprocess.check_output(["sw_vers", "-productVersion"], text=True).strip()
     target = resolve(version)
     Path("hosted-target.json").write_text(json.dumps(target, indent=2) + "\n")

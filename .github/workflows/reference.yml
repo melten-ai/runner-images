@@ -82,8 +82,10 @@ jobs:
             latest-inventory.json
           if-no-files-found: error
   publish-target:
-    needs: latest-macos
-    if: github.repository == 'melten-ai/runner-images' && github.ref == 'refs/heads/main'
+    needs: [latest-macos, record]
+    if: >-
+      !cancelled() && needs.latest-macos.result == 'success' &&
+      github.repository == 'melten-ai/runner-images' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: image-rebuild-issues
