@@ -65,11 +65,25 @@ esac
         )
         return item
 
+    def revert_publication():
+        git(
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=test@example.org",
+            "revert",
+            "--no-edit",
+            "HEAD",
+            cwd=work,
+        )
+        git("push", "origin", "HEAD:main", cwd=work)
+        return git("rev-parse", "main", cwd=remote).strip()
+
     git("init", "--bare", "-b", "main", str(remote))
     git("clone", str(remote), str(work))
     (work / TARGET.parent).mkdir(parents=True)
-    (work / TARGET).write_text(json.dumps({"major": 26, "base": "seed"}))
-    git("add", str(TARGET), cwd=work)
+    (work / TARGET.parent / "existing.json").write_text("{}")
+    git("add", str(TARGET.parent), cwd=work)
     git(
         "-c",
         "user.name=Fixture",
@@ -82,6 +96,16 @@ esac
     )
     git("push", "origin", "main", cwd=work)
 
+    # Withdrawing the very first observation removes the target file.
+    initial = git("rev-parse", "main", cwd=remote).strip()
+    publish(26)
+    withdrawn = revert_publication()
+    issue.write_text("withdrawn")
+    publish(26, observed_at=initial)
+    assert git("rev-parse", "main", cwd=remote).strip() == withdrawn
+    assert not (work / TARGET).exists()
+    assert issue.read_text() == "withdrawn"
+
     expected = publish(27)
     revision = git("rev-parse", "main", cwd=remote).strip()
     assert json.loads(git("show", f"{revision}:{TARGET}", cwd=remote)) == expected
@@ -90,7 +114,7 @@ esac
     for major in (27, 26):
         publish(major)
         assert git("rev-parse", "main", cwd=remote).strip() == revision
-    assert Path(f"{issue}.calls").read_text().splitlines() == ["patch"]
+    assert Path(f"{issue}.calls").read_text().splitlines() == ["patch", "patch"]
 
     # A retry retains its original source revision and old observation.
     old_baseline = revision
@@ -115,19 +139,10 @@ esac
     assert json.loads(git("show", f"main:{TARGET}", cwd=remote)) == upgraded
 
     # Replaying the original observation must honor a subsequent Git rollback.
-    git(
-        "-c",
-        "user.name=Fixture",
-        "-c",
-        "user.email=test@example.org",
-        "revert",
-        "--no-edit",
-        "HEAD",
-        cwd=work,
-    )
-    git("push", "origin", "HEAD:main", cwd=work)
-    reverted = git("rev-parse", "main", cwd=remote).strip()
-    publish(28, observed_at=old_baseline)
-    assert git("rev-parse", "main", cwd=remote).strip() == reverted
-    assert f"Target revision: `{reverted}`" in issue.read_text()
-    assert restored["base"] in issue.read_text()
+    upgrade_revision = git("rev-parse", "main", cwd=remote).strip()
+    reverted = revert_publication()
+    for baseline in (old_baseline, upgrade_revision):
+        publish(28, observed_at=baseline)
+        assert git("rev-parse", "main", cwd=remote).strip() == reverted
+        assert f"Target revision: `{reverted}`" in issue.read_text()
+        assert restored["base"] in issue.read_text()
