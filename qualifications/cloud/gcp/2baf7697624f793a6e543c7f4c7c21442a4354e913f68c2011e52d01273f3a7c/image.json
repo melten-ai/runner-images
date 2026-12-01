@@ -1,0 +1,23 @@
+{
+  "provider": "gcp",
+  "input_id": "2baf7697624f793a6e543c7f4c7c21442a4354e913f68c2011e52d01273f3a7c",
+  "source_commit": "0dafda95e609f33c04da3b4799009d72c3ec34cf",
+  "base_image": "https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/ubuntu-2404-noble-amd64-v20261130",
+  "base_version": "ubuntu-2404-noble-amd64-v20261130",
+  "version": "26.12.0",
+  "build_id": "ri-gcp-46550698892-1",
+  "image_id": "projects/melten-internal/global/images/ri-gcp-46550698892-1",
+  "qualification_level": "provisioning-smoke",
+  "run_id": "46550698892",
+  "observed_image_id": "8632299916231942550",
+  "evidence_sha256": {
+    "inventory.json": "bbd2a2bbc096d60d61ec9561b1e611943071423afcbebcf811d573d43b944bf9",
+    "toolchain-check.txt": "0e4068ba5da3cb728a5e30c80569adbebc23077aec4177f8dbdca65869a2371a",
+    "sbom.spdx.json": "e98d96e6877f0aa9082e703f4bd2b0f6ab9599e2314a9b3f28c05c5e15384c9f",
+    "sbom.syft.json": "f584f32138a4743b692d8601649630754f1935c303f16c3f6c409d933f6f8f89",
+    "toolchains.json": "73cf6110de1c6a25307df73ec457e2fdc930902ba6f9130c3a58d22da5e8967d",
+    "git-lfs-build.json": "8b0d388dce937972e271af5e3eeb3a238ebbaaa00324eea69487cfb08b331e5f",
+    "comparison.json": "53a79d8e579b79aeec6353b6c9fd41963cbb20f58a4c60cc9a9369abe22d220d",
+    "packer-manifest.json": "ec81802eae2867cd9099d50563655b465f534ab40ab5359b410fb7cd202ec3bd"
+  }
+}
