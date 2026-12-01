@@ -2,6 +2,8 @@ name: Hosted reference inventories
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "snapshots/github-hosted/**"
   pull_request:
   workflow_dispatch:
   schedule:
