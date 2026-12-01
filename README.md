@@ -177,7 +177,8 @@ The issue command can notify a host-local image consumer after it reads a publis
 
 This callback also runs for an already published matching image, so registering later or repeating a failed adoption does not require another build. A callback failure fails the local command and leaves its journal unfinished. The public rebuild issue tracks image publication and closes after verified release publication; private consumer adoption is recorded by that consumer. Without a registered callback the command only publishes the image and never changes a fleet.
 
-The hosted reference workflow also observes the ARM64 `macos-latest` guest OS,
+On Sundays at 00:30 UTC (09:30 KST) and on manual dispatch, the hosted
+reference workflow also observes the ARM64 `macos-latest` guest OS,
 matches its major to the Cirrus vanilla template's Apple restore image, and
 resolves the corresponding base image by OCI digest. Successful main runs
 publish `snapshots/github-hosted/hosted-macos-target.json` and update [the permanent target
