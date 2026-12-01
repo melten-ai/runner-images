@@ -7,9 +7,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # Collect fixed-label inventories every day. Sunday also checks macos-latest.
-    - cron: "30 0 * * 1-6"
-    - cron: "30 0 * * 0"
+    - cron: "30 0 * * *"
 permissions:
   contents: read
 jobs:
@@ -64,57 +62,3 @@ jobs:
         run: |
           gh auth setup-git --hostname github.com
           bash scripts/commit-snapshots.sh "$OBSERVATIONS" main
-  latest-macos:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 0 * * 0'
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - name: Require a GitHub-hosted runner
-        if: runner.environment != 'github-hosted'
-        run: |
-          echo 'A GitHub-hosted runner is required to observe macos-latest.' >&2
-          exit 1
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Collect the native hosted inventory
-        run: python3 scripts/inventory.py > latest-inventory.json
-      - name: Resolve the observed macOS major and base image
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/hosted-macos-target.py
-      - uses: actions/upload-artifact@v7
-        with:
-          name: hosted-macos-target
-          path: |
-            hosted-target.json
-            latest-inventory.json
-          if-no-files-found: error
-  publish-target:
-    needs: [latest-macos, record]
-    if: >-
-      !cancelled() && needs.latest-macos.result == 'success' &&
-      github.repository == 'melten-ai/runner-images' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: image-rebuild-issues
-      queue: max
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      issues: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          name: hosted-macos-target
-          path: ${{ runner.temp }}/target
-      - name: Record the target and update its permanent issue
-        env:
-          GH_TOKEN: ${{ secrets.RUNNER_IMAGES_WRITE_TOKEN }}
-          ISSUE_TOKEN: ${{ github.token }}
-        run: bash scripts/publish-macos-target.sh "$RUNNER_TEMP/target/hosted-target.json"
