@@ -84,6 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     concurrency:
       group: image-rebuild-issues
+      queue: max
       cancel-in-progress: false
     permissions:
       contents: read
