@@ -14,6 +14,7 @@ permissions:
 concurrency:
   # Every issue writer uses this single queue; never cancel a mutation in flight.
   group: image-rebuild-issues
+  queue: max
   cancel-in-progress: false
 jobs:
   reconcile:
