@@ -5,17 +5,23 @@ inventory=snapshots/github-hosted/hosted-macos-latest-inventory.json
 baseline=${GITHUB_SHA:?The source revision of the observation is required}
 gh auth setup-git
 git rev-parse --verify "$baseline^{commit}" >/dev/null
+snapshot_at() { git log -1 --format=%H "$1" -- "$path" "$inventory"; }
+observed_snapshot=$(snapshot_at "$baseline")
+observed_major=$(jq -r '.major' "$1")
 # Publish only against the observations visible to the collecting workflow.
 for attempt in 1 2 3; do
 	git fetch origin main
 	git switch --detach origin/main
-	if [[ -f $path ]] && jq -e --slurp '.[0].major > .[1].major' "$path" "$1" >/dev/null; then
-		echo "A newer hosted major is already recorded."
-		break
-	fi
-	if ! git diff --quiet "$baseline" HEAD -- "$path" "$inventory"; then
-		echo "Another observer has already updated the hosted snapshot."
-		break
+	if [[ -f $path ]]; then
+		current_major=$(jq -r '.major' "$path")
+		if ((current_major > observed_major)); then
+			echo "A newer hosted major is already recorded."
+			break
+		fi
+		if ((current_major == observed_major)) && [[ $(snapshot_at HEAD) != "$observed_snapshot" ]]; then
+			echo "Another observer has already updated the hosted snapshot."
+			break
+		fi
 	fi
 	cp "$1" "$path"
 	cp "$(dirname "$1")/latest-inventory.json" "$inventory"
