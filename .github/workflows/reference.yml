@@ -65,15 +65,20 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
+      - name: Require a GitHub-hosted runner
+        if: runner.environment != 'github-hosted'
+        run: |
+          echo 'A GitHub-hosted runner is required to observe macos-latest.' >&2
+          exit 1
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Collect the native hosted inventory
+        run: python3 scripts/inventory.py > latest-inventory.json
       - name: Resolve the observed macOS major and base image
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/inventory.py > latest-inventory.json
-          python3 scripts/hosted-macos-target.py
+        run: python3 scripts/hosted-macos-target.py
       - uses: actions/upload-artifact@v7
         with:
           name: hosted-macos-target
