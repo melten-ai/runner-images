@@ -1,0 +1,23 @@
+{
+  "provider": "azure",
+  "input_id": "8db3eeda722998eef117bb632d8a109d017b0cd8a8be600601ec23fea15018ba",
+  "source_commit": "ffd3198ec5ad8efed07a0bd36f1691c3857f0f65",
+  "base_image": "Canonical:ubuntu-24_04-lts:server:24.04.202611301",
+  "base_version": "24.04.202611301",
+  "version": "26.12.2",
+  "build_id": "ri-azure-47008522158-1",
+  "image_id": "/subscriptions/a7cdb107-2be2-4b5b-9ce4-25cd29174788/resourceGroups/github-runners-images/providers/Microsoft.Compute/galleries/github_runner_images/images/runner-images-ubuntu-2404/versions/26.12.2",
+  "qualification_level": "provisioning-smoke",
+  "run_id": "47008522158",
+  "observed_image_id": "/subscriptions/a7cdb107-2be2-4b5b-9ce4-25cd29174788/resourceGroups/github-runners-images/providers/Microsoft.Compute/galleries/github_runner_images/images/runner-images-ubuntu-2404/versions/26.12.2",
+  "evidence_sha256": {
+    "inventory.json": "7af442777294d0deb8f091e6015f26bc577637c77c9775e889abad47bbc3a882",
+    "toolchain-check.txt": "0e4068ba5da3cb728a5e30c80569adbebc23077aec4177f8dbdca65869a2371a",
+    "sbom.spdx.json": "7c44ffd64f97c256e71ac756d77e7b552a86b12f7bccada5878c3cfb9f6e60a4",
+    "sbom.syft.json": "841e0ab78cf5ce286f64ec095f0fc539b8454d856bdf843b2f347f02afbc1300",
+    "toolchains.json": "73cf6110de1c6a25307df73ec457e2fdc930902ba6f9130c3a58d22da5e8967d",
+    "git-lfs-build.json": "8b0d388dce937972e271af5e3eeb3a238ebbaaa00324eea69487cfb08b331e5f",
+    "comparison.json": "6afc91235c6184fae993a0627db3d5f731f494ed7caf4f12202a3abbccbed2ae",
+    "packer-manifest.json": "d2c970833bc2567cf7373201d14e90642e9be73b6be21349523de66d1bc5e0b9"
+  }
+}
