@@ -3,7 +3,7 @@
   "os": "linux",
   "arch": "x86_64",
   "image_os": "ubuntu24",
-  "image_version": "20261122.23.1",
+  "image_version": "20261129.29.1",
   "records": [
     "cache CodeQL",
     "cache Java_Temurin-Hotspot_jdk",
@@ -1111,7 +1111,6 @@
     "cmd kotlinr",
     "cmd kpartx",
     "cmd kubectl",
-    "cmd kubectl-convert",
     "cmd kustomize",
     "cmd kvmexit-bpfcc",
     "cmd landscape-sysinfo",
