@@ -293,6 +293,50 @@ def test_ci_github_metadata_uses_existing_gh_auth_without_token_arguments(
     assert "example-ci-token" not in str(calls)
 
 
+def test_ci_github_metadata_retries_and_logs_gh_failures(
+    installer, monkeypatch, capsys
+):
+    monkeypatch.setenv("GH_TOKEN", "example-ci-token")
+    monkeypatch.setitem(installer["read"].__globals__, "GITHUB_API_RETRY_DELAY", 0)
+    url = "https://api.github.com/repos/example/tool/releases/latest"
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        if len(calls) < 3:
+            raise subprocess.CalledProcessError(
+                1, command, stderr=b"HTTP 502: Bad Gateway"
+            )
+        return subprocess.CompletedProcess(command, 0, b'{"tag_name":"v1.0.0"}')
+
+    monkeypatch.setattr(installer["subprocess"], "run", run)
+    assert json.loads(installer["read"](url))["tag_name"] == "v1.0.0"
+    assert calls == [["gh", "api", url]] * 3
+    errors = capsys.readouterr().err
+    assert errors.count("HTTP 502: Bad Gateway") == 2
+    assert "attempt 2/6" in errors
+    assert "example-ci-token" not in errors
+
+
+def test_ci_github_metadata_raises_after_bounded_attempts(
+    installer, monkeypatch, capsys
+):
+    monkeypatch.setenv("GH_TOKEN", "example-ci-token")
+    monkeypatch.setitem(installer["read"].__globals__, "GITHUB_API_RETRY_DELAY", 0)
+    url = "https://api.github.com/repos/example/tool/releases/latest"
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        raise subprocess.CalledProcessError(1, command, stderr=b"HTTP 404: Not Found")
+
+    monkeypatch.setattr(installer["subprocess"], "run", run)
+    with pytest.raises(subprocess.CalledProcessError):
+        installer["read"](url)
+    assert len(calls) == 6
+    assert "attempt 6/6, exit 1): HTTP 404: Not Found" in capsys.readouterr().err
+
+
 def test_github_auth_is_not_sent_to_other_metadata_hosts(installer, monkeypatch):
     monkeypatch.setenv("GH_TOKEN", "example-ci-token")
     calls = []
