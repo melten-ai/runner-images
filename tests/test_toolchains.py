@@ -340,7 +340,9 @@ def test_ci_github_metadata_raises_after_bounded_attempts(
     assert len(calls) == 6
     # No wait after the final attempt.
     assert sleeps == [2] * 5
-    assert "attempt 6/6, exit 1): HTTP 503: Service Unavailable" in capsys.readouterr().err
+    assert (
+        "attempt 6/6, exit 1): HTTP 503: Service Unavailable" in capsys.readouterr().err
+    )
 
 
 def test_github_auth_is_not_sent_to_other_metadata_hosts(installer, monkeypatch):
