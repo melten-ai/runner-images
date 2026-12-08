@@ -17436,17 +17436,6 @@
       }
     },
     {
-      "vulnerability": "CVE-2020-27815",
-      "namespace": "nvd:cpe",
-      "reason": "Owner-approved retention (2026-11-12): preserve the exact provider-managed or required runner component linux-kernel 7.0.0-1017-gcp at boot/vmlinuz-7.0.0-1017-gcp. The component is required for GCE lifecycle, Docker execution, or official Actions runner compatibility, and the current upstream/provider release has no usable fixed replacement in this image. Reassess when the supplier publishes a fixed version or the runner contract changes.",
-      "package": {
-        "name": "^linux-kernel$",
-        "version": "7.0.0-1017-gcp",
-        "type": "linux-kernel",
-        "location": "boot/vmlinuz-7.0.0-1017-gcp"
-      }
-    },
-    {
       "vulnerability": "CVE-2023-3640",
       "namespace": "nvd:cpe",
       "reason": "Owner-approved retention (2026-11-12): preserve the exact provider-managed or required runner component linux-kernel 7.0.0-1017-gcp at boot/vmlinuz-7.0.0-1017-gcp. The component is required for GCE lifecycle, Docker execution, or official Actions runner compatibility, and the current upstream/provider release has no usable fixed replacement in this image. Reassess when the supplier publishes a fixed version or the runner contract changes.",
@@ -29874,17 +29863,6 @@
         "version": "go1.23.1",
         "type": "go-module",
         "location": "usr/lib/snapd/snap-gpio-helper"
-      }
-    },
-    {
-      "vulnerability": "CVE-2020-27815",
-      "namespace": "nvd:cpe",
-      "reason": "Owner-approved retention (2026-11-12): preserve the exact Azure provider-managed component linux-kernel 7.0.0-1017-azure at boot/vmlinuz-7.0.0-1017-azure. The image contract retains this supplier-managed or required runtime component while the upstream/provider fixed release is unavailable. Reassess when a fixed supplier release or a replacement contract is available.",
-      "package": {
-        "name": "^linux-kernel$",
-        "version": "7.0.0-1017-azure",
-        "type": "linux-kernel",
-        "location": "boot/vmlinuz-7.0.0-1017-azure"
       }
     },
     {
