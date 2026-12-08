@@ -1,63 +1,63 @@
 # Runner images
 
-See [README.md](README.md) for architecture, build workflows, and usage.
+See [README.md](README.md).
 
-## Public-Repo & Evidence Boundaries
+## Boundaries
 
 - **Public source:** Synthetic examples only; keep private fleet/candidate
-  inventories, infra details, destination IDs, and credentials out of commits
-  and artifacts.
-- **Real observations:** Collect from real machines; tool lists are expected
-  config, not proof of installed tools.
-- **Hosted PRs & snapshots:** Public PRs use hosted runners; public recipes
-  build locally without a registered runner. Version snapshots under
-  `snapshots/github-hosted/` (commit diffs only; preserve/version schemas).
+  inventories, infra, destination IDs, credentials out of repo/artifacts.
+- **Real machines:** Collect on real machines; tool lists are expected config,
+  not installed-tool proof.
+- **PRs & snapshots:** Public PRs use GitHub-hosted runners only; public
+  recipes build locally without registered runners. Version
+  `snapshots/github-hosted/` (Git is durable; artifacts pass between jobs;
+  commit diffs only; preserve/version JSON schemas).
 
-## Required Checks
+## Checks
 
-- `uv run python scripts/check.py` — static gate (`ruff`, `pyright`, `shfmt`,
+- `uv run python scripts/check.py`: static (`ruff`, `pyright`, `shfmt`,
   `shellcheck`).
-- `uv run python scripts/test.py` — behavioral and coverage suite.
-- `actionlint` — after workflow changes.
-- `uv run python scripts/check-runner-security.py` — after policy changes.
-- `python3 cloud/check-kernel-security.py` — with Grype after kernel rules.
+- `uv run python scripts/test.py`: tests & branch coverage.
+- `actionlint` (workflows); `uv run python scripts/check-runner-security.py`
+  (policies).
+- `python3 cloud/check-kernel-security.py`: w/ Grype after
+  `kernel-fixes`/`grype`/`verify-kernel` edits.
 
-## Release & Qualification Invariants
+## Releases
 
-- **macOS/Tart:** Append bundles under `qualifications/tart/` only on passing
-  checks. Local command reuses `gh` auth, uses an isolated checkout (never
-  cleans a developer tree), journals stages, keeps failures in
-  `artifacts/recovery`, reconnects on replay, and dispatches `main`-only
-  releases. Provenance names the local builder; fleet updates use a registered
-  host-local consumer only.
-- **Rebuild reminders:** Bot marker per profile on `image-rebuild-issues` with
-  one-command bootstrap. Close only from an asset-verified Release in Git for
-  the current fingerprint; keep old uploads.
-- **Cloud:** Auto-publishes from `main` (no rebuild issues; isolated
-  fingerprint). Base profiles qualify smoke only (attach parity diffs; no
-  hosted-equivalence claim). Require read-back, signed evidence, security
-  checks, and verified assets; cleanup deletes owned resources only and keeps
-  released images. Azure gallery versions are excluded-from-latest; consumers
-  use receipt IDs.
+- **macOS/Tart:** Append immutable bundles in `qualifications/tart/`; failed
+  comparison/image-identity checks never issue passing records. Local command:
+  `gh` auth, isolated checkout (never cleans dev trees), stage journal,
+  `artifacts/recovery` on failure, replay reconnect, `main`-only releases.
+  Signed provenance names local builder and separates hosted validation from
+  building; fleet updates use only a registered host-local consumer.
+- **Rebuild reminders:** Stable bot-only marker/profile; issue mutations share
+  `image-rebuild-issues` concurrency queue; include one-command bootstrap.
+  Close only from published, asset-verified GitHub Release recorded in Git for
+  current fingerprint (local qualification/GHCR/artifacts alone insufficient);
+  keep old uploads.
+- **Cloud:** Auto-publishes on trusted `main` events (no rebuild issues;
+  isolated fingerprint). Base profiles qualify smoke only (attach parity diffs;
+  not hosted equivalence). Require source/ownership read-back, signed evidence,
+  security checks, verified assets; cleanup deletes owned resources only and
+  keeps released images. Azure gallery versions exclude-from-latest; use
+  receipt IDs.
 
-## Security Policies
+## Security
 
-- **Legacy risks:** [security-exceptions.md](security-exceptions.md) — preserve
+- **[Legacy risks](security-exceptions.md):** Keep
   advisory/name/version/type/location scope and `ignoredMatches`.
-- **Kernel dispositions:**
-  [cloud/security-dispositions.md](cloud/security-dispositions.md) — keep
-  `cloud/kernel-fixes.json`, `cloud/grype.json`, and
-  `cloud/linux/verify-kernel.py` coupled; unreleased-fix, not-affected, and
-  unknown cases stay blocking.
-- **Temporary Runner #23 bypass:** Cloud release logs High/Critical findings
-  without blocking during Ubuntu kernel/toolchain review
-  ([cloud/security-dispositions.md](cloud/security-dispositions.md)). Not a
-  risk acceptance — re-enable before gating; other findings stay blocking.
-- **Android Bouncy Castle:**
-  [macos/android-bc-security.md](macos/android-bc-security.md) — keep JAR
-  checksums, classpath integrity, rollback, and qualification-bound receipts.
+- **[Kernel dispositions](cloud/security-dispositions.md):** Couple
+  `cloud/kernel-fixes.json`, `cloud/grype.json`, `cloud/linux/verify-kernel.py`;
+  unreleased-fix, not-affected, unknown stay blocking in security regression.
+- **[Temp Runner #23 bypass](README.md#automatic-gcp-and-azure-images):** Cloud
+  release logs High/Critical without blocking during Ubuntu kernel/toolchain
+  review; not a risk acceptance, re-enable before security-qualification gate.
+  Tart and security checks stay blocking.
+- **[Android Bouncy Castle](macos/android-bc-security.md):** Keep official JAR
+  checksums, classpath integrity, rollback, qualification-bound receipts;
+  component validation ≠ factory image qualification.
 
-## Workflow & Org Policies
+## Workflow
 
-- Follow `melten-pr-workflow`, `melten-milestone-workflow`, and
-  `melten-context`.
+`melten-pr-workflow`, `melten-milestone-workflow`, `melten-context` if present.
