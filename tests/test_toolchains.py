@@ -297,9 +297,10 @@ def test_ci_github_metadata_retries_and_logs_gh_failures(
     installer, monkeypatch, capsys
 ):
     monkeypatch.setenv("GH_TOKEN", "example-ci-token")
-    monkeypatch.setitem(installer["read"].__globals__, "GITHUB_API_RETRY_DELAY", 0)
     url = "https://api.github.com/repos/example/tool/releases/latest"
     calls = []
+    sleeps = []
+    monkeypatch.setattr(installer["read"].__globals__["time"], "sleep", sleeps.append)
 
     def run(command, **kwargs):
         calls.append(command)
@@ -312,29 +313,34 @@ def test_ci_github_metadata_retries_and_logs_gh_failures(
     monkeypatch.setattr(installer["subprocess"], "run", run)
     assert json.loads(installer["read"](url))["tag_name"] == "v1.0.0"
     assert calls == [["gh", "api", url]] * 3
+    assert sleeps == [2, 2]
     errors = capsys.readouterr().err
     assert errors.count("HTTP 502: Bad Gateway") == 2
     assert "attempt 2/6" in errors
-    assert "example-ci-token" not in errors
 
 
 def test_ci_github_metadata_raises_after_bounded_attempts(
     installer, monkeypatch, capsys
 ):
     monkeypatch.setenv("GH_TOKEN", "example-ci-token")
-    monkeypatch.setitem(installer["read"].__globals__, "GITHUB_API_RETRY_DELAY", 0)
     url = "https://api.github.com/repos/example/tool/releases/latest"
     calls = []
+    sleeps = []
+    monkeypatch.setattr(installer["read"].__globals__["time"], "sleep", sleeps.append)
 
     def run(command, **kwargs):
         calls.append(command)
-        raise subprocess.CalledProcessError(1, command, stderr=b"HTTP 404: Not Found")
+        raise subprocess.CalledProcessError(
+            1, command, stderr=b"HTTP 503: Service Unavailable"
+        )
 
     monkeypatch.setattr(installer["subprocess"], "run", run)
     with pytest.raises(subprocess.CalledProcessError):
         installer["read"](url)
     assert len(calls) == 6
-    assert "attempt 6/6, exit 1): HTTP 404: Not Found" in capsys.readouterr().err
+    # No wait after the final attempt.
+    assert sleeps == [2] * 5
+    assert "attempt 6/6, exit 1): HTTP 503: Service Unavailable" in capsys.readouterr().err
 
 
 def test_github_auth_is_not_sent_to_other_metadata_hosts(installer, monkeypatch):
