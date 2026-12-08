@@ -8,10 +8,16 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
+import time
 import tomllib
 from pathlib import Path
+
+# Matches the curl path below: five retries, two seconds apart.
+GITHUB_API_ATTEMPTS = 6
+GITHUB_API_RETRY_DELAY = 2
 
 
 def resolve_npm(tag: str = "latest") -> dict[str, str]:
@@ -74,12 +80,31 @@ def download(url: str, destination: Path) -> None:
     )
 
 
+def read_github_api(url: str) -> bytes:
+    # One failed request should not fail a release, and its reason must reach the log.
+    for attempt in range(1, GITHUB_API_ATTEMPTS + 1):
+        try:
+            return subprocess.run(
+                ["gh", "api", url], check=True, capture_output=True
+            ).stdout
+        except subprocess.CalledProcessError as error:
+            reason = (error.stderr or b"").decode(errors="replace").strip()
+            print(
+                f"gh api {url} failed (attempt {attempt}/{GITHUB_API_ATTEMPTS}, "
+                f"exit {error.returncode}): {reason or 'no stderr'}",
+                file=sys.stderr,
+                flush=True,
+            )
+            if attempt == GITHUB_API_ATTEMPTS:
+                raise
+            time.sleep(GITHUB_API_RETRY_DELAY)
+    raise AssertionError("unreachable")
+
+
 def read(url: str) -> bytes:
     # Hosted CI reuses its normal GitHub CLI token; no token is passed to guests.
     if url.startswith("https://api.github.com/") and os.environ.get("GH_TOKEN"):
-        return subprocess.run(
-            ["gh", "api", url], check=True, capture_output=True
-        ).stdout
+        return read_github_api(url)
     # A real file lets curl discard a partial response before retrying.
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "response"
