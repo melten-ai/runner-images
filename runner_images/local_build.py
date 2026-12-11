@@ -6,6 +6,7 @@ import os
 import platform
 import shutil
 import subprocess
+import sys
 import time
 import uuid
 from pathlib import Path
@@ -64,8 +65,84 @@ def consume_release(
     invoke([*cast(list[str], command), str(receipt.parent.resolve())], root, env)
 
 
+PROFILES = ("xcode", "xcode-android")
+
+
+def pending_images(root: Path, profile: str) -> set[str]:
+    """Images still referenced by another profile's unfinished local journal."""
+    # macos/rebuild.sh keeps one checkout per profile: STATE/PROFILE/source.
+    if root.name != "source" or root.parent.name != profile:
+        return set()
+    names: set[str] = set()
+    for other in PROFILES:
+        journal = root.parent.parent / other / "source/artifacts/rebuild.json"
+        if other == profile or not journal.exists():
+            continue
+        state = read_object(journal)
+        if not state.get("done"):
+            names.add(str(state.get("image")))
+            names.update(map(str, cast(list[object], state.get("superseded", []))))
+    return names
+
+
+def delete_local_images(
+    root: Path, profile: str, state: dict[str, object], env: dict[str, str]
+) -> list[str]:
+    """Delete this journal's local Tart images once its release is verified.
+
+    Consumers pull the released image from GHCR by digest, so the 50-90 GB
+    local copy is redundant. Only stopped local images owned by this journal
+    are deleted; an absent image is already clean. Returns the cleaned names.
+    Failures are reported and never fail the completed release.
+    """
+    cleaned = [str(name) for name in cast(list[object], state.get("cleaned", []))]
+    if "image" not in state:
+        return cleaned
+    try:
+        image = str(state["image"])
+        receipt = read_object(root / str(state["released_receipt"]))
+        qualification = root / "artifacts/tart" / image / "qualification.json"
+        if not qualification.exists() or receipt.get("qualification_sha256") != digest(
+            qualification
+        ):
+            raise ValueError(f"{image} is not the released candidate")
+        owned = [
+            *map(str, cast(list[object], state.get("superseded", []))),
+            image,
+        ]
+        wanted = [name for name in owned if name not in cleaned]
+        if not wanted:
+            return cleaned
+        pending = pending_images(root, profile)
+        machines = {
+            str(machine.get("Name")): machine
+            for machine in cast(
+                list[dict[str, object]],
+                json.loads(
+                    invoke(["tart", "list", "--format", "json"], root, env, output=True)
+                ),
+            )
+            if machine.get("Source") == "local"
+        }
+        for name in wanted:
+            machine = machines.get(name)
+            if name in pending:
+                print(f"Kept local image {name}: an unfinished build references it")
+                continue
+            if machine is not None and machine.get("State") != "stopped":
+                print(f"Kept local image {name}: it is {machine.get('State')}")
+                continue
+            if machine is not None:
+                invoke(["tart", "delete", name], root, env)
+                print(f"Deleted local image {name}; the release is on GHCR")
+            cleaned.append(name)
+    except Exception as error:  # Cleanup must not fail a completed release.
+        print(f"Local image cleanup skipped: {error}", file=sys.stderr)
+    return cleaned
+
+
 def rebuild(root: Path, profile: str) -> None:
-    if profile not in ("xcode", "xcode-android"):
+    if profile not in PROFILES:
         raise ValueError("unknown image profile")
     if platform.system() != "Darwin" or platform.machine() != "arm64":
         raise ValueError("run the issue command on an Apple Silicon Mac")
@@ -99,6 +176,8 @@ def perform(root: Path, profile: str) -> None:
             "qualification_sha256"
         ) != digest(receipt.parent / "qualification.json"):
             raise ValueError("released qualification receipt is mismatched")
+        state["cleaned"] = delete_local_images(root, profile, state, env)
+        save()
         consume_release(root, profile, receipt, env)
         state["done"] = True
         save()
@@ -114,6 +193,11 @@ def perform(root: Path, profile: str) -> None:
             root / "artifacts/tart" / str(state.get("image")) / "publication.json"
         ).exists()
     )
+    if state.get("done") and state.get("released_receipt"):
+        # Retry images a previous completed run kept (for example, running).
+        state["cleaned"] = delete_local_images(root, profile, state, env)
+        save()
+    previous = state
     if not state or state.get("done") or unpublished:
         if invoke(["git", "status", "--porcelain"], root, env, output=True):
             raise ValueError("isolated build checkout has uncommitted source changes")
@@ -137,7 +221,18 @@ def perform(root: Path, profile: str) -> None:
                     path.parent / "qualification.json"
                 ):
                     raise ValueError("released qualification receipt is mismatched")
-                state = {"done": False, "released_receipt": str(path.relative_to(root))}
+                released_path = str(path.relative_to(root))
+                state = cast(
+                    dict[str, object],
+                    {"done": False, "released_receipt": released_path},
+                )
+                if previous.get("released_receipt") == released_path:
+                    # Keep this run's image names so a kept image is retried.
+                    state.update(
+                        (key, previous[key])
+                        for key in ("image", "superseded", "cleaned")
+                        if key in previous
+                    )
                 save()
                 consume_release(root, profile, path, env)
                 state["done"] = True
@@ -176,8 +271,11 @@ def perform(root: Path, profile: str) -> None:
     image = str(state["image"])
     bundle = root / "artifacts/tart" / image
     if not (bundle / "qualification.json").exists():
-        # A failed build keeps diagnostics. Its next attempt gets a fresh name.
+        # A failed build keeps diagnostics. Its next attempt gets a fresh name;
+        # the failed name is deleted with this journal's image after release.
         if bundle.exists():
+            superseded = cast(list[object], state.get("superseded", []))
+            state["superseded"] = [*superseded, image]
             image = f"macos-26-{profile}-local-{uuid.uuid4().hex}"
             state["image"] = image
             bundle = root / "artifacts/tart" / image
@@ -356,6 +454,9 @@ def perform(root: Path, profile: str) -> None:
     ):
         raise ValueError("published release receipt is missing or mismatched")
     state["released_receipt"] = str(receipt.relative_to(root))
+    save()
+    # Free the local copy before a consumer pulls the release from GHCR.
+    state["cleaned"] = delete_local_images(root, profile, state, env)
     save()
     consume_release(root, profile, receipt, env)
     state["done"] = True
