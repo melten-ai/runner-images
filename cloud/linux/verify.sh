@@ -14,16 +14,24 @@ rustc --version
 cargo --version
 git-lfs version
 npm --version
-for runtime in node20 node24; do
-	/opt/actions-runner/externals/"$runtime"/bin/node /opt/actions-runner/externals/"$runtime"/lib/node_modules/npm/bin/npm-cli.js --version
+# Check every glibc Node runtime the official runner release ships.
+runner_runtimes=0
+for prefix in /opt/actions-runner/externals/node[0-9]*; do
+	[[ ${prefix##*/} =~ ^node[0-9]+$ ]] || continue
+	"$prefix"/bin/node "$prefix"/lib/node_modules/npm/bin/npm-cli.js --version
+	runner_runtimes=$((runner_runtimes + 1))
 done
+((runner_runtimes > 0)) || {
+	echo "official runner contains no Node runtime" >&2
+	exit 1
+}
 for package in snapd google-osconfig-agent linux-tools-common; do
-	if dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q 'install ok installed'; then
+	if grep -q 'install ok installed' <<<"$(dpkg-query -W -f='${Status}' "$package" 2>/dev/null)"; then
 		echo "removed package is still installed: $package" >&2
 		exit 1
 	fi
 done
-if dpkg-query -W -f='${binary:Package}\n' 2>/dev/null | grep -Eq '^linux-tools-common(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-[0-9].*-(gcp|azure)(:[^[:space:]]+)?$|^linux-(gcp|azure)-[0-9].*-(tools|cloud-tools)(-[0-9].*)?(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-(gcp|azure)(:[^[:space:]]+)?$'; then
+if grep -Eq '^linux-tools-common(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-[0-9].*-(gcp|azure)(:[^[:space:]]+)?$|^linux-(gcp|azure)-[0-9].*-(tools|cloud-tools)(-[0-9].*)?(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-(gcp|azure)(:[^[:space:]]+)?$' <<<"$(dpkg-query -W -f='${binary:Package}\n' 2>/dev/null)"; then
 	echo "versioned provider kernel tools are still installed" >&2
 	exit 1
 fi

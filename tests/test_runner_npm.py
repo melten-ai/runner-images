@@ -14,7 +14,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALL_RUNNER = ROOT / "macos/image/install-runner.sh"
-RUNNER_VERSION = "2.338.2"
+RUNNER_VERSION = "2.339.0"
+# v2.339.0 osx-arm64 ships node24 only; linux-x64 adds node24_alpine.
+CURRENT_RUNTIMES = ("node24", "node24_alpine")
+LEGACY_RUNTIMES = ("node20", "node24")
 RUNNER_TARBALL_URL = (
     f"https://github.com/actions/runner/releases/download/v{RUNNER_VERSION}/"
     f"actions-runner-osx-arm64-{RUNNER_VERSION}.tar.gz"
@@ -58,7 +61,9 @@ def npm_metadata(version: str, tarball: str, archive: bytes) -> dict:
     }
 
 
-def runner_archive(*, node_mark: bytes = NODE_MARK) -> tuple[bytes, str]:
+def runner_archive(
+    *, node_mark: bytes = NODE_MARK, runtimes: tuple[str, ...] = CURRENT_RUNTIMES
+) -> tuple[bytes, str]:
     buffer = io.BytesIO()
     run_sh = b"#!/bin/bash\necho official-run.sh\n"
 
@@ -70,7 +75,7 @@ def runner_archive(*, node_mark: bytes = NODE_MARK) -> tuple[bytes, str]:
 
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
         add_file("run.sh", run_sh, 0o755)
-        for runtime in ("node20", "node24"):
+        for runtime in runtimes:
             add_file(f"externals/{runtime}/bin/node", node_mark, 0o755)
             stale_root = f"externals/{runtime}/lib/node_modules/npm"
             add_file(
@@ -212,11 +217,26 @@ def run_install(
     )
 
 
+def bundled_npm(runner: Path, runtime: str) -> str:
+    path = runner / "externals" / runtime / "lib/node_modules/npm/package.json"
+    return json.loads(path.read_text())["version"]
+
+
+@pytest.mark.parametrize(
+    "runtimes,expected",
+    [
+        (CURRENT_RUNTIMES, {"node24": "12.55.1"}),
+        # The shared helper still refreshes a release that ships Node 20.
+        (LEGACY_RUNTIMES, {"node20": "11.55.1", "node24": "12.55.1"}),
+    ],
+)
 def test_full_install_refreshes_npm_preserves_work_and_wraps_signals(
     guest_layout: tuple[Path, Path, Path, Path],
+    runtimes: tuple[str, ...],
+    expected: dict[str, str],
 ):
     home, runner, tools, archive_path = guest_layout
-    runner_bytes, runner_sha = runner_archive()
+    runner_bytes, runner_sha = runner_archive(runtimes=runtimes)
     metadata, tarballs = default_npm_catalog()
     script = patched_install_script(home.parent, archive_path)
 
@@ -232,22 +252,24 @@ def test_full_install_refreshes_npm_preserves_work_and_wraps_signals(
     )
     assert result.returncode == 0, result.stdout.decode() + result.stderr.decode()
     assert (runner / "_work/job-output.txt").read_text() == "preserved"
-    assert (tools / "node-check.log").read_text().splitlines() == ["checked", "checked"]
+    assert (tools / "node-check.log").read_text().splitlines() == ["checked"] * len(
+        expected
+    )
     assert not (runner / "old-top-level").exists()
     assert (runner / "run-runner.sh").read_bytes().startswith(b"#!/bin/bash")
     assert "/usr/bin/perl" in (runner / "run.sh").read_text()
     assert os.access(runner / "run.sh", os.X_OK)
     assert os.access(runner / "run-runner.sh", os.X_OK)
 
-    for runtime, expected in (("node20", "11.55.1"), ("node24", "12.55.1")):
+    for runtime in runtimes:
         prefix = runner / "externals" / runtime
         assert (prefix / "bin/node").read_bytes() == NODE_MARK
-        assert (
-            json.loads((prefix / "lib/node_modules/npm/package.json").read_text())[
-                "version"
-            ]
-            == expected
-        )
+        if runtime not in expected:
+            # Alpine runtimes serve containers and keep the official bundled npm.
+            assert bundled_npm(runner, runtime) == "6.14.0"
+            assert not (prefix / "bin/npm").exists()
+            continue
+        assert bundled_npm(runner, runtime) == expected[runtime]
         assert not (
             prefix / "lib/node_modules/npm/node_modules/stale-runner-bundle"
         ).exists()
@@ -286,7 +308,7 @@ def test_install_failures_leave_affected_npm_intact(
     check_runtime: Callable[[Path], bool] | None,
 ):
     home, runner, tools, archive_path = guest_layout
-    runner_bytes, runner_sha = runner_archive()
+    runner_bytes, runner_sha = runner_archive(runtimes=LEGACY_RUNTIMES)
     metadata, tarballs = default_npm_catalog()
     script = patched_install_script(home.parent, archive_path)
 
@@ -369,7 +391,37 @@ def test_runtime_npm_failure_stops_before_runner_wrapper(
     assert result.returncode != 0
     assert error in result.stderr
     assert not (runner / "run-runner.sh").exists()
-    assert (runner / "externals/node20/bin/node").read_bytes() == node_mark
+    assert (runner / "externals/node24/bin/node").read_bytes() == node_mark
+
+
+@pytest.mark.parametrize(
+    "runtimes,error",
+    [
+        (("node24", "node26"), b"Unsupported Node runtime: node26"),
+        (("node24_alpine",), b"contains no Node runtime"),
+        ((), b"contains no Node runtime"),
+    ],
+)
+def test_install_rejects_unknown_or_missing_runtimes_before_runner_wrapper(
+    guest_layout, runtimes, error
+):
+    home, runner, tools, archive_path = guest_layout
+    runner_bytes, runner_sha = runner_archive(runtimes=runtimes)
+    metadata, tarballs = default_npm_catalog()
+    script = patched_install_script(home.parent, archive_path)
+    result = run_install(
+        home,
+        runner,
+        tools,
+        script,
+        runner_sha,
+        metadata=metadata,
+        tarballs=tarballs,
+        runner_bytes=runner_bytes,
+    )
+    assert result.returncode != 0
+    assert error in result.stderr
+    assert not (runner / "run-runner.sh").exists()
 
 
 @pytest.mark.parametrize("runtime", ["node22", "node24"])

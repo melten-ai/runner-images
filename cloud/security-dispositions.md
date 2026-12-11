@@ -1,6 +1,6 @@
 # Cloud vulnerability dispositions
 
-High/Critical findings outside explicit dispositions and the [owner-accepted Node 20 legacy-runtime risks](../security-exceptions.md) block cloud publication. The scanner retains each disposition and its reason in `ignoredMatches`; a disposition does not remove the kernel from the SBOM, and the release scan uses the qualified build's original source policy.
+High/Critical findings outside explicit dispositions and the [owner-accepted legacy-runtime risks](../security-exceptions.md) block cloud publication; no runner Node finding is accepted. The scanner retains each disposition and its reason in `ignoredMatches`; a disposition does not remove the kernel from the SBOM, and the release scan uses the qualified build's original source policy.
 
 ## Supplier-fixed Ubuntu kernel backports
 
@@ -41,4 +41,4 @@ These are supplier-fix dispositions with native binding, not risk acceptances.
 
 ## Mechanical coupling
 
-The canonical `cloud/grype.json` kernel rules are derived from `kernel-fixes.json` by [`check-kernel-security.py`](check-kernel-security.py); owner-approved retention rules are validated separately for exact scope. Any drift between data, rules and the preserved Node 20 rules fails the check. Run `python3 cloud/check-kernel-security.py` with Grype installed: the actual scanner must first report every canonical dispositioned advisory for the exact bound kernel artifacts, then move only those identities and the explicitly matched exact retention rules to `ignoredMatches`, while adjacent names, versions, package types, locations and a newer unbound ABI retain their findings and High/Critical still returns exit 2. The same regression runs in CI, and `cloud/kernel-fixes.json` is part of the cloud build-input fingerprint, so changed disposition data produces a new image identity.
+The canonical `cloud/grype.json` kernel rules are derived from `kernel-fixes.json` by [`check-kernel-security.py`](check-kernel-security.py); owner-approved retention rules are validated separately for exact scope. Any drift between data and rules fails the check. Run `python3 cloud/check-kernel-security.py` with Grype installed: the actual scanner must first report every canonical dispositioned advisory for the exact bound kernel artifacts, then move only those identities and the explicitly matched exact retention rules to `ignoredMatches`, while adjacent names, versions, package types, locations and a newer unbound ABI retain their findings and High/Critical still returns exit 2. The same regression runs in CI, and `cloud/kernel-fixes.json` is part of the cloud build-input fingerprint, so changed disposition data produces a new image identity.

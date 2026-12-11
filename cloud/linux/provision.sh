@@ -42,7 +42,7 @@ fi
 # OS Config is an optional management agent. The runner uses the GCE guest
 # agent for lifecycle and metadata integration, so remove OS Config before
 # collecting the image SBOM.
-if dpkg-query -W -f='${Status}' google-osconfig-agent 2>/dev/null | grep -q 'install ok installed'; then
+if grep -q 'install ok installed' <<<"$(dpkg-query -W -f='${Status}' google-osconfig-agent 2>/dev/null)"; then
 	sudo apt-get purge -y google-osconfig-agent
 fi
 sudo systemctl enable --now docker
