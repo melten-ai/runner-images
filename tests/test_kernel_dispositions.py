@@ -385,10 +385,8 @@ def test_policy_rules_match_public_manifest():
     assert len(manifest["platforms"]["gcp"]["cves"]) == 758
     assert len(manifest["platforms"]["azure"]["cves"]) == 738
     policy = json.loads((ROOT / "cloud/grype.json").read_text())["ignore"]
-    node = [rule for rule in policy if rule["package"]["name"] == "^node$"]
     kernel = [rule for rule in policy if rule["package"]["name"] == "^linux-kernel$"]
     canonical = gate.kernel_rules(manifest)
-    assert len(node) == 16
     assert sum(rule in canonical for rule in kernel) == 758 + 738
     for rule in canonical:
         assert rule["package"]["name"] == "^linux-kernel$"
@@ -423,20 +421,15 @@ def test_unreleased_azure_advisories_are_not_dispositioned():
         assert cve in manifest["platforms"]["gcp"]["cves"]
 
 
-def test_node_risk_rules_are_preserved():
+def test_retired_runner_node_rules_are_absent():
+    # actions/runner v2.339.0 removed Node 20, retiring its accepted-risk rules.
     policy = json.loads((ROOT / "cloud/grype.json").read_text())["ignore"]
-    node = [rule for rule in policy if rule["package"]["name"] == "^node$"]
-    assert policy[:16] == node
-    assert {rule["package"]["location"] for rule in node} == {
-        "opt/actions-runner/externals/node20/bin/node",
-        "opt/actions-runner/externals/node20_alpine/bin/node",
-    }
-    assert all(
-        rule["package"]["version"] == "20.20.2"
-        and rule["package"]["type"] == "binary"
-        and "accepted vulnerability" in rule["reason"]
-        for rule in node
-    )
+    assert not [
+        rule
+        for rule in policy
+        if "node" in rule["package"]["name"]
+        or "actions-runner/externals/" in rule["package"]["location"]
+    ]
 
 
 def test_verification_flow_wiring():

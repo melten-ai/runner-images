@@ -25,8 +25,6 @@ def resolve_npm(tag: str = "latest") -> dict[str, str]:
     version = package["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("npm must be a stable release")
-    if tag == "next-11" and not version.startswith("11."):
-        raise ValueError("Node 20 requires the compatible npm 11 release line")
     integrity = package["dist"]["integrity"]
     if not integrity.startswith("sha512-"):
         raise ValueError("npm archive requires official SHA-512 integrity")
@@ -160,7 +158,6 @@ def resolve() -> dict[str, dict[str, str]]:
             "actions/runner", r"actions-runner-linux-x64-.*\.tar\.gz"
         ),
         "syft": resolve_github("anchore/syft", r"syft_.*_linux_amd64\.tar\.gz"),
-        "npm-node20": resolve_npm("next-11"),
     }
     result["npm-node24"] = result["npm"].copy()
     result["git-lfs"]["net_version"] = resolve_go_module("golang.org/x/net")
@@ -278,15 +275,31 @@ def install_npm(prefix: Path, spec: dict[str, str], extracted: Path) -> None:
             os.chown(path, owner.st_uid, owner.st_gid, follow_symlinks=False)
 
 
+def runner_runtimes(runner: Path) -> list[str]:
+    # The official release decides which glibc Node runtimes it ships (v2.339.0
+    # dropped node20). Alpine variants are container-only and keep their npm.
+    externals = runner / "externals"
+    runtimes = sorted(
+        path.name
+        for path in (externals.iterdir() if externals.is_dir() else ())
+        if re.fullmatch(r"node\d+", path.name)
+    )
+    if not runtimes:
+        raise ValueError("official runner release contains no Node runtime")
+    return runtimes
+
+
 def refresh_runner_npm(runner: Path, receipt: Path) -> None:
     # Preserve the runner's actual Node binaries and its action routing contract.
-    # npm 12 supports Node 24; npm 11 is the maintained compatible line for Node 20.
+    # A runtime without a planned npm line fails rather than keeping stale npm.
     specifications = json.loads(receipt.read_text())
-    for runtime in ("node20", "node24"):
+    for runtime in runner_runtimes(runner):
         prefix = runner / "externals" / runtime
         if not (prefix / "bin/node").is_file():
             raise ValueError(f"missing official runner runtime: {runtime}")
-        spec = specifications[f"npm-{runtime}"]
+        spec = specifications.get(f"npm-{runtime}")
+        if spec is None:
+            raise ValueError(f"unsupported official runner runtime: {runtime}")
         with tempfile.TemporaryDirectory() as directory:
             extracted = unpack(spec, Path(directory))
             install_npm(prefix, spec, extracted)

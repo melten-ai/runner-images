@@ -30,9 +30,19 @@ printf '%s  /tmp/actions-runner.tar.gz\n' "$RUNNER_SHA" | shasum -a 256 -c -
 tar xzf /tmp/actions-runner.tar.gz -C "$RUNNER_DIR"
 rm -f /tmp/actions-runner.tar.gz
 
-for runtime in node20 node24; do
-	refresh_image_npm "${RUNNER_DIR}/externals/${runtime}" "$runtime"
+# Refresh every glibc Node runtime the official release ships (v2.339.0 dropped
+# node20). refresh_image_npm rejects runtimes without a known npm release line.
+runner_runtimes=0
+for prefix in "${RUNNER_DIR}"/externals/node[0-9]*; do
+	runtime=${prefix##*/}
+	[[ "$runtime" =~ ^node[0-9]+$ ]] || continue
+	refresh_image_npm "$prefix" "$runtime"
+	runner_runtimes=$((runner_runtimes + 1))
 done
+((runner_runtimes > 0)) || {
+	echo "Official runner contains no Node runtime." >&2
+	exit 1
+}
 
 # Fleet managers can start run.sh with `nohup ... &`: nohup ignores SIGHUP, and a
 # background command of a non-interactive shell starts with SIGINT and SIGQUIT

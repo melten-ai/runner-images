@@ -117,15 +117,6 @@ def test_resolve_chooses_official_stable_linux_archives(installer, monkeypatch):
                 },
             }
         ),
-        "https://registry.npmjs.org/npm/next-11": json.dumps(
-            {
-                "version": "11.0.0",
-                "dist": {
-                    "tarball": "https://registry.npmjs.org/npm/-/npm-11.0.0.tgz",
-                    "integrity": "sha512-" + base64.b64encode(b"m" * 64).decode(),
-                },
-            }
-        ),
         **{
             f"https://api.github.com/repos/{repository}/releases/latest": json.dumps(
                 {
@@ -180,11 +171,9 @@ def test_resolve_chooses_official_stable_linux_archives(installer, monkeypatch):
         "cargo",
         "actions-runner",
         "syft",
-        "npm-node20",
         "npm-node24",
     }
     assert result["npm-node24"] == result["npm"]
-    assert result["npm-node20"]["version"] == "11.0.0"
 
 
 def test_unpack_rejects_tampering_before_extraction(installer, tmp_path, monkeypatch):
@@ -414,17 +403,16 @@ def test_npm_archive_identity_checked_before_replacing_installation(
 @pytest.mark.parametrize(
     "version,integrity,message",
     [
-        ("11.0.0-rc.1", "sha512-", "stable release"),
-        ("12.0.0", "sha512-", "compatible npm 11"),
-        ("11.0.0", "sha1-example", "SHA-512 integrity"),
+        ("12.0.0-rc.1", "sha512-", "stable release"),
+        ("12.0.0", "sha1-example", "SHA-512 integrity"),
         (
-            "11.0.0",
+            "12.0.0",
             "sha512-" + base64.b64encode(b"short").decode(),
             "invalid npm SHA-512",
         ),
     ],
 )
-def test_legacy_npm_resolution_rejects_incompatible_or_unverified_release(
+def test_npm_resolution_rejects_unstable_or_unverified_release(
     installer, monkeypatch, version, integrity, message
 ):
     monkeypatch.setitem(
@@ -435,7 +423,7 @@ def test_legacy_npm_resolution_rejects_incompatible_or_unverified_release(
         ).encode(),
     )
     with pytest.raises(ValueError, match=message):
-        installer["resolve_npm"]("next-11")
+        installer["resolve_npm"]()
 
 
 @pytest.mark.parametrize("tampered", [False, True])
@@ -464,41 +452,96 @@ def test_buildx_binary_is_verified_before_install_and_executable(
         assert destination.stat().st_mode & 0o777 == 0o755
 
 
-def test_runner_npm_installs_the_plan_without_resolving_again(
+def runner_layout(tmp_path, runtimes):
+    runner = tmp_path / "runner"
+    for runtime in runtimes:
+        (runner / "externals" / runtime / "bin").mkdir(parents=True)
+        (runner / "externals" / runtime / "bin/node").write_text("official node")
+        stale = runner / "externals" / runtime / "lib/node_modules/npm"
+        stale.mkdir(parents=True)
+        (stale / "package.json").write_text('{"version":"6.14.0"}')
+    return runner
+
+
+def fake_unpack(spec, directory):
+    package = directory / "package"
+    (package / "bin").mkdir(parents=True)
+    (package / "package.json").write_text(json.dumps({"version": spec["version"]}))
+    for name in ["npm", "npx"]:
+        (package / f"bin/{name}-cli.js").write_text("CLI")
+    return directory
+
+
+def bundled_npm(runner, runtime):
+    path = runner / "externals" / runtime / "lib/node_modules/npm/package.json"
+    return json.loads(path.read_text())["version"]
+
+
+def test_runner_npm_installs_the_plan_for_shipped_runtimes_without_resolving_again(
     installer, tmp_path, monkeypatch
 ):
+    # actions/runner v2.339.0 ships node24 (and node24_alpine on linux-x64) only.
     specifications = {
-        "npm-node20": {"version": "11.21.2", "url": "https://example.com/npm11"},
         "npm-node24": {"version": "12.2.2", "url": "https://example.com/npm12"},
     }
     receipt = tmp_path / "receipt.json"
     receipt.write_text(json.dumps(specifications))
-    runner = tmp_path / "runner"
-    for runtime in ["node20", "node24"]:
-        (runner / "externals" / runtime / "bin").mkdir(parents=True)
-        (runner / "externals" / runtime / "bin/node").write_text("official node")
+    runner = runner_layout(tmp_path, ["node24", "node24_alpine"])
 
     def no_resolve(*args):
         raise AssertionError("must use the planned version")
 
-    def unpack(spec, directory):
-        package = directory / "package"
-        (package / "bin").mkdir(parents=True)
-        (package / "package.json").write_text(json.dumps({"version": spec["version"]}))
-        for name in ["npm", "npx"]:
-            (package / f"bin/{name}-cli.js").write_text("CLI")
-        return directory
-
     monkeypatch.setitem(
         installer["refresh_runner_npm"].__globals__, "resolve_npm", no_resolve
     )
-    monkeypatch.setitem(installer["refresh_runner_npm"].__globals__, "unpack", unpack)
+    monkeypatch.setitem(
+        installer["refresh_runner_npm"].__globals__, "unpack", fake_unpack
+    )
     installer["refresh_runner_npm"](runner, receipt)
     assert json.loads(receipt.read_text()) == specifications
-    for runtime in ["node20", "node24"]:
-        prefix = runner / "externals" / runtime
-        assert (prefix / "bin/npm").read_text() == "CLI"
-        assert (prefix / "bin/node").read_text() == "official node"
+    prefix = runner / "externals/node24"
+    assert (prefix / "bin/npm").read_text() == "CLI"
+    assert (prefix / "bin/node").read_text() == "official node"
+    assert bundled_npm(runner, "node24") == "12.2.2"
+    # Alpine runtimes serve containers and keep the official bundled npm.
+    assert bundled_npm(runner, "node24_alpine") == "6.14.0"
+    assert not (runner / "externals/node24_alpine/bin/npm").exists()
+
+
+@pytest.mark.parametrize(
+    "runtimes,message",
+    [
+        (["node20", "node24"], "unsupported official runner runtime: node20"),
+        (["node24", "node26"], "unsupported official runner runtime: node26"),
+        (["node24_alpine"], "contains no Node runtime"),
+        ([], "contains no Node runtime"),
+    ],
+)
+def test_runner_npm_rejects_unplanned_or_missing_runtimes(
+    installer, tmp_path, monkeypatch, runtimes, message
+):
+    specifications = {"npm-node24": {"version": "12.2.2"}}
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps(specifications))
+    runner = runner_layout(tmp_path, runtimes)
+    monkeypatch.setitem(
+        installer["refresh_runner_npm"].__globals__, "unpack", fake_unpack
+    )
+    with pytest.raises(ValueError, match=message):
+        installer["refresh_runner_npm"](runner, receipt)
+    # Sorted discovery rejects node20 before any runtime is modified.
+    if runtimes[:1] == ["node20"]:
+        assert bundled_npm(runner, "node24") == "6.14.0"
+    assert json.loads(receipt.read_text()) == specifications
+
+
+def test_runner_npm_requires_the_official_node_binary(installer, tmp_path):
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps({"npm-node24": {"version": "12.2.2"}}))
+    runner = tmp_path / "runner"
+    (runner / "externals/node24/lib").mkdir(parents=True)
+    with pytest.raises(ValueError, match="missing official runner runtime: node24"):
+        installer["refresh_runner_npm"](runner, receipt)
 
 
 @pytest.mark.parametrize("name", ["oneup", "grype"])

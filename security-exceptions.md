@@ -4,30 +4,9 @@ These are owner-accepted risks, not fixes or claims that the findings are inappl
 
 When multiple versions coexist, record the exact old version, installed consumer, reason for retaining it and residual risk before adding a scoped exception. Do not exclude every older version automatically. Remove superseded copies only when their consumers and the image contract permit removal. Reassess these exceptions when the supplier or installed version changes.
 
-## Official runner Node 20
+## Retired: official runner Node 20
 
-Owner accepted on 2026-11-11: retain the official [GitHub Actions runner v2.338.2](https://github.com/actions/runner/releases/tag/v2.338.2) Node 20.20.2 binaries alongside its Node 24 runtime to preserve action compatibility and official runtime selection. Refreshing npm is separate and does not fix Node itself. Only the eight observed advisories below are accepted at the exact `binary` package named `node`, version `20.20.2`:
-
-| Profile | Accepted SBOM location |
-| --- | --- |
-| Mac | `Users/admin/actions-runner/externals/node20/bin/node` |
-| Cloud Linux | `opt/actions-runner/externals/node20/bin/node` |
-| Cloud Linux Alpine runtime | `opt/actions-runner/externals/node20_alpine/bin/node` |
-
-| Advisory | Observed severity |
-| --- | --- |
-| [CVE-2026-111497](https://nvd.nist.gov/vuln/detail/CVE-2026-111497) | Critical |
-| [CVE-2026-56848](https://nvd.nist.gov/vuln/detail/CVE-2026-56848) | High |
-| [CVE-2026-48937](https://nvd.nist.gov/vuln/detail/CVE-2026-48937) | High |
-| [CVE-2026-56846](https://nvd.nist.gov/vuln/detail/CVE-2026-56846) | High |
-| [CVE-2026-105482](https://nvd.nist.gov/vuln/detail/CVE-2026-105482) | High |
-| [CVE-2026-106069](https://nvd.nist.gov/vuln/detail/CVE-2026-106069) | High |
-| [CVE-2026-48617](https://nvd.nist.gov/vuln/detail/CVE-2026-48617) | High |
-| [CVE-2026-58043](https://nvd.nist.gov/vuln/detail/CVE-2026-58043) | High |
-
-Residual risk: actions executed with this runtime can still exercise vulnerable functionality. In particular, the [Node supplier advisory](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) describes memory corruption, disclosure or code execution when processing attacker-controlled Brotli data. Coexisting Node 24 does not mitigate code that actually runs under Node 20. This exception does not certify workloads as safe.
-
-The policies are [macos/grype.json](macos/grype.json) and [cloud/grype.json](cloud/grype.json). Other versions, paths, package identities and new advisories remain blocking. `uv run python scripts/check-runner-security.py` exercises both policies with the real scanner, including adjacent identities and an unchanged High/Critical failure exit. Policy changes participate in image rebuild fingerprints. Reassess or retire the exceptions when an official runner removes or replaces Node 20, or when the accepted-risk decision changes.
+The 2026-11-11 acceptance of the official runner's Node 20.20.2 binaries (eight advisories at `externals/node20` and `externals/node20_alpine`) was retired on 2026-12-11. [GitHub Actions runner v2.339.0](https://github.com/actions/runner/releases/tag/v2.339.0) removed the bundled Node 20 runtime ([actions/runner#4836](https://github.com/actions/runner/pull/4836)), so its consumer no longer exists. The rules were deleted from [macos/grype.json](macos/grype.json) and [cloud/grype.json](cloud/grype.json) rather than widened to other runtimes. No runner Node finding is accepted: `uv run python scripts/check-runner-security.py` fails if either policy names a Node package or a runner `externals` location, and exercises the real scanner to show that a vulnerable Node at every retired and current runner runtime location (`node20`, `node20_alpine`, `node24`, `node24_alpine`) still blocks publication. A new acceptance requires a fresh owner decision under the rules above.
 
 ## Coexisting Apple Python and system curl
 

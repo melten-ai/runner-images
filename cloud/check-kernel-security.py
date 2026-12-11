@@ -65,9 +65,8 @@ def kernel_rules(manifest):
 def check_policy():
     manifest = json.loads((root / "cloud/kernel-fixes.json").read_text())
     policy = json.loads((root / "cloud/grype.json").read_text())["ignore"]
-    node = [rule for rule in policy if rule["package"]["name"] == "^node$"]
     kernel = kernel_rules(manifest)
-    extra = [rule for rule in policy if rule not in node and rule not in kernel]
+    extra = [rule for rule in policy if rule not in kernel]
     assert all(rule in policy for rule in kernel), (
         "cloud/grype.json is missing canonical kernel rules"
     )
@@ -192,11 +191,7 @@ def main(scanner, directory):
     assert expected <= baseline, "Baseline must contain every dispositioned finding"
     ignored = {identity(match) for match in after["ignoredMatches"]}
     policy = json.loads((root / "cloud/grype.json").read_text())["ignore"]
-    extra = [
-        rule
-        for rule in policy
-        if rule["package"]["name"] != "^node$" and rule not in kernel_rules(manifest)
-    ]
+    extra = [rule for rule in policy if rule not in kernel_rules(manifest)]
     extra_kernel = {
         (approved[key], rule["vulnerability"])
         for key in approved
