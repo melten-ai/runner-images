@@ -20,11 +20,6 @@ def test_module_and_server_absence_dispositions_are_revoked():
             "gem",
             "opt/homebrew/lib/ruby/gems/3.4.0/specifications/activesupport-7.2.4.gemspec",
         ),
-        "^Microsoft\\.AspNetCore\\.WebUtilities$": (
-            "8.0.25",
-            "dotnet",
-            "Users/admin/actions-runner/bin/Runner.Worker.deps.json",
-        ),
     }
     for name, (version, package_type, location) in scoped.items():
         selected = [r for r in rules if r["package"]["name"] == name]
@@ -46,3 +41,17 @@ def test_module_and_server_absence_dispositions_are_revoked():
             }
         )
         assert all(r["reason"] and "https://" in r["reason"] for r in selected)
+
+
+def test_retired_runner_webutilities_exception_stays_retired():
+    # actions/runner v2.339.0 ships the fixed 8.0.34; no WebUtilities finding
+    # may be ignored without a fresh owner decision.
+    root = Path(__file__).resolve().parents[1]
+    for policy in ("macos/grype.json", "cloud/grype.json"):
+        rules = json.loads((root / policy).read_text())["ignore"]
+        assert not [
+            r
+            for r in rules
+            if "webutilities" in r.get("package", {}).get("name", "").lower()
+            or r.get("vulnerability") == "GHSA-x33c-w48q-qrgc"
+        ], policy
