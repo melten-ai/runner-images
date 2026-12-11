@@ -36,6 +36,7 @@ def local(example, monkeypatch):
         "dirty": False,
         "occupied": False,
         "release_done": False,
+        "images": {},
     }
 
     def invoke(command, directory, env, *, output=False):
@@ -52,12 +53,23 @@ def local(example, monkeypatch):
             if state["occupied"]:
                 state["occupied"] = False
                 return json.dumps([{"State": "running"}] * 2)
-            return "[]"
+            return json.dumps(
+                [
+                    {"Name": name, "Source": source, "State": status}
+                    for name, (source, status) in state["images"].items()
+                ]
+            )
+        if command[:2] == ["tart", "delete"]:
+            if state["fail"] == "delete":
+                raise subprocess.CalledProcessError(1, command)
+            del state["images"][command[2]]
         if command[:2] == ["bash", "macos/build-image.sh"]:
             image = command[2]
             bundle = root / "artifacts/tart" / image
             bundle.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(seed, bundle)
+            # The renamed image exists even when a later identity check fails.
+            state["images"][image] = ("local", "stopped")
             if state["fail"] == "build":
                 raise subprocess.CalledProcessError(1, command)
             qualify(
@@ -564,3 +576,162 @@ def test_bootstrap_refreshes_recoverable_source_and_preserves_publication(
     assert log.exists() == (phase in ("failed", "released"))
     if phase == "failed":
         assert saved["input_id"] == before
+
+
+def journal_of(root):
+    return json.loads((root / "artifacts/rebuild.json").read_text())
+
+
+def test_verified_release_deletes_only_its_stopped_local_image(local, monkeypatch):
+    root, state = local
+    unrelated = {
+        "example-fleet-image": ("local", "stopped"),
+        "example-running-image": ("local", "running"),
+        "ghcr.io/example/image:tag": ("OCI", "stopped"),
+    }
+    state["images"].update(unrelated)
+    config = root / "local config/runner-images/melten-ai/xcode/after-release.json"
+    config.parent.mkdir(parents=True)
+    config.write_text(json.dumps(["/example/consumer"]))
+    original = local_build.invoke
+    images_at_consumer = []
+
+    def invoke(command, directory, env, *, output=False):
+        if command[0] == "/example/consumer":
+            images_at_consumer.append(dict(state["images"]))
+            return ""
+        return original(command, directory, env, output=output)
+
+    monkeypatch.setattr(local_build, "invoke", invoke)
+    local_build.rebuild(root, "xcode")
+    image = journal_of(root)["image"]
+    assert [c for c in state["calls"] if c[:2] == ["tart", "delete"]] == [
+        ["tart", "delete", image]
+    ]
+    assert state["images"] == unrelated
+    assert images_at_consumer == [unrelated]  # Freed before adoption pulls GHCR.
+    assert journal_of(root)["cleaned"] == [image]
+    assert (root / "artifacts/tart" / image / "qualification.json").exists()
+    local_build.rebuild(root, "xcode")
+    assert count(state, ["tart", "delete"]) == 1
+
+
+def test_failed_attempt_and_released_images_are_deleted_after_release(local):
+    root, state = local
+    state["fail"] = "build"
+    with pytest.raises(subprocess.CalledProcessError):
+        local_build.rebuild(root, "xcode")
+    failed = journal_of(root)["image"]
+    assert state["images"] == {failed: ("local", "stopped")}
+    state["fail"] = ""
+    local_build.rebuild(root, "xcode")
+    journal = journal_of(root)
+    assert journal["superseded"] == [failed]
+    assert journal["cleaned"] == [failed, journal["image"]]
+    assert state["images"] == {}
+    assert (root / "artifacts/tart" / failed).exists()  # Diagnostics remain.
+
+
+def test_unpublished_failure_keeps_its_image(local):
+    root, state = local
+    for failure in ("scan", "upload", "record", "release"):
+        state["fail"] = failure
+        with pytest.raises(subprocess.CalledProcessError):
+            local_build.rebuild(root, "xcode")
+        assert journal_of(root)["image"] in state["images"]
+    assert not count(state, ["tart", "delete"])
+
+
+def test_running_image_is_kept_and_deleted_by_the_next_command(local, monkeypatch):
+    root, state = local
+    original = local_build.invoke
+
+    def invoke(command, directory, env, *, output=False):
+        if command[:3] == ["gh", "run", "watch"]:
+            for name in state["images"]:
+                state["images"][name] = ("local", "running")
+        return original(command, directory, env, output=output)
+
+    monkeypatch.setattr(local_build, "invoke", invoke)
+    local_build.rebuild(root, "xcode")
+    image = journal_of(root)["image"]
+    assert journal_of(root)["done"] and journal_of(root)["cleaned"] == []
+    assert state["images"] == {image: ("local", "running")}
+    assert not count(state, ["tart", "delete"])
+    state["images"][image] = ("local", "stopped")
+    local_build.rebuild(root, "xcode")
+    assert state["images"] == {}
+    assert count(state, ["bash", "macos/build-image.sh"]) == 1
+
+
+def test_cleanup_failure_completes_release_and_retries(local, capsys):
+    root, state = local
+    state["fail"] = "delete"  # Only tart delete fails; every release stage passes.
+    local_build.rebuild(root, "xcode")
+    journal = journal_of(root)
+    assert journal["done"] and journal["cleaned"] == []
+    assert journal["image"] in state["images"]
+    assert "Local image cleanup skipped" in capsys.readouterr().err
+    state["fail"] = ""
+    local_build.rebuild(root, "xcode")
+    assert state["images"] == {}
+    assert journal_of(root)["cleaned"] == [journal["image"]]
+
+
+def test_replay_after_lost_journal_save_is_idempotent(local):
+    root, state = local
+    local_build.rebuild(root, "xcode")
+    journal = root / "artifacts/rebuild.json"
+    value = json.loads(journal.read_text())
+    value.pop("cleaned")
+    value["done"] = False
+    journal.write_text(json.dumps(value))
+    local_build.rebuild(root, "xcode")
+    assert count(state, ["tart", "delete"]) == 1
+    assert journal_of(root)["cleaned"] == [value["image"]]
+    assert journal_of(root)["done"]
+
+
+def test_image_referenced_by_another_pending_journal_is_kept(local, tmp_path):
+    root, state = local
+    factories = tmp_path / "state/runner-images/melten-ai"
+    checkout = factories / "xcode/source"
+    checkout.parent.mkdir(parents=True)
+    checkout.symlink_to(root, target_is_directory=True)
+    other = factories / "xcode-android/source/artifacts/rebuild.json"
+    other.parent.mkdir(parents=True)
+    finished = factories / "unknown/source/artifacts/rebuild.json"
+    finished.parent.mkdir(parents=True)
+    original = state["images"]
+
+    class Images(dict):
+        def __setitem__(self, name, value):
+            if not other.exists():
+                other.write_text(json.dumps({"image": name, "done": False}))
+            super().__setitem__(name, value)
+
+    state["images"] = Images(original)
+    local_build.rebuild(checkout, "xcode")
+    image = journal_of(root)["image"]
+    assert image in state["images"] and journal_of(root)["done"]
+    other.write_text(json.dumps({"image": "unrelated", "superseded": [image]}))
+    local_build.rebuild(checkout, "xcode")
+    assert image in state["images"]
+    other.write_text(json.dumps({"image": image, "done": True}))
+    local_build.rebuild(checkout, "xcode")
+    assert image not in state["images"]
+
+
+def test_cleanup_requires_the_released_candidate(local, capsys):
+    root, state = local
+    local_build.rebuild(root, "xcode")
+    journal = root / "artifacts/rebuild.json"
+    value = json.loads(journal.read_text())
+    value["cleaned"] = []
+    journal.write_text(json.dumps(value))
+    state["images"][value["image"]] = ("local", "stopped")
+    qualification = root / "artifacts/tart" / value["image"] / "qualification.json"
+    qualification.write_text("{}")
+    local_build.rebuild(root, "xcode")
+    assert value["image"] in state["images"]
+    assert "not the released candidate" in capsys.readouterr().err
