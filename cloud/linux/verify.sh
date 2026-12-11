@@ -26,12 +26,12 @@ done
 	exit 1
 }
 for package in snapd google-osconfig-agent linux-tools-common; do
-	if dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q 'install ok installed'; then
+	if grep -q 'install ok installed' <<<"$(dpkg-query -W -f='${Status}' "$package" 2>/dev/null)"; then
 		echo "removed package is still installed: $package" >&2
 		exit 1
 	fi
 done
-if dpkg-query -W -f='${binary:Package}\n' 2>/dev/null | grep -Eq '^linux-tools-common(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-[0-9].*-(gcp|azure)(:[^[:space:]]+)?$|^linux-(gcp|azure)-[0-9].*-(tools|cloud-tools)(-[0-9].*)?(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-(gcp|azure)(:[^[:space:]]+)?$'; then
+if grep -Eq '^linux-tools-common(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-[0-9].*-(gcp|azure)(:[^[:space:]]+)?$|^linux-(gcp|azure)-[0-9].*-(tools|cloud-tools)(-[0-9].*)?(:[^[:space:]]+)?$|^linux-(tools|cloud-tools)-(gcp|azure)(:[^[:space:]]+)?$' <<<"$(dpkg-query -W -f='${binary:Package}\n' 2>/dev/null)"; then
 	echo "versioned provider kernel tools are still installed" >&2
 	exit 1
 fi
