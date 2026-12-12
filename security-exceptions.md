@@ -8,6 +8,10 @@ When multiple versions coexist, record the exact old version, installed consumer
 
 The 2026-11-11 acceptance of the official runner's Node 20.20.2 binaries (eight advisories at `externals/node20` and `externals/node20_alpine`) was retired on 2026-12-11. [GitHub Actions runner v2.339.0](https://github.com/actions/runner/releases/tag/v2.339.0) removed the bundled Node 20 runtime ([actions/runner#4836](https://github.com/actions/runner/pull/4836)), so its consumer no longer exists. The rules were deleted from [macos/grype.json](macos/grype.json) and [cloud/grype.json](cloud/grype.json) rather than widened to other runtimes. No runner Node finding is accepted: `uv run python scripts/check-runner-security.py` fails if either policy names a Node package or a runner `externals` location, and exercises the real scanner to show that a vulnerable Node at every retired and current runner runtime location (`node20`, `node20_alpine`, `node24`, `node24_alpine`) still blocks publication. A new acceptance requires a fresh owner decision under the rules above.
 
+## Retired: runner WebUtilities 8.0.25
+
+The 2026-11-12 acceptance of `Microsoft.AspNetCore.WebUtilities` 8.0.25 in the official runner's `bin/Runner.Worker.deps.json` ([GHSA-x33c-w48q-qrgc](https://github.com/advisories/GHSA-x33c-w48q-qrgc)) was retired on 2026-12-12. Its reassessment trigger fired: the advisory is fixed in 8.0.34, and [GitHub Actions runner v2.339.0](https://github.com/actions/runner/releases/tag/v2.339.0) ships 8.0.34. The exact-version rules no longer matched any artifact and were deleted from [macos/grype.json](macos/grype.json) and [cloud/grype.json](cloud/grype.json). A future WebUtilities finding blocks publication until a fresh owner decision.
+
 ## Coexisting Apple Python and system curl
 
 Owner accepted on 2026-11-11 under the coexisting-version decision. Apple Python 3.9.6 is retained in the exact Xcode 27.2 and Command Line Tools app-bundle locations documented in [Mac dispositions](macos/security-dispositions.md), alongside the maintained Homebrew Python runtimes. Apple curl 8.7.1 at `usr/bin/curl` is retained alongside Homebrew curl 8.23.0. These supplier-managed paths preserve existing tooling consumers. They can still execute vulnerable functionality; another installed version does not redirect every consumer or repair these copies. No program is deleted, no PATH is changed, and no fixed or non-applicable status is claimed.
@@ -64,7 +68,7 @@ Owner accepted on 2026-11-11 for the exact private Java archives below. The Andr
 | --- | --- | --- |
 | 33.6.0-jre | `opt/homebrew/Cellar/kotlin/2.4.21/libexec/lib/kotlin-main-kts.jar` | [GHSA-xxph-c9ww-hj94](https://github.com/advisories/GHSA-xxph-c9ww-hj94) (Homebrew Kotlin 2.4.21 private main-kts bundle) |
 
-The exact Apple HTTPD, OpenLDAP, SQLite, ActiveSupport and runner WebUtilities
+The exact Apple HTTPD, OpenLDAP, SQLite and ActiveSupport
 exceptions are listed below. Other versions, paths and advisories remain
 blocking.
 
@@ -81,8 +85,7 @@ when the supplier publishes a fixed version or the image contract changes.
 | Apple HTTPD | `2.4.67`, `binary`, `usr/sbin/httpd` |
 | Homebrew SQLite | `3.54.1`, `homebrew`, `opt/homebrew/Cellar/sqlite/3.54.1/.brew/sqlite.rb` |
 | ActiveSupport | `7.2.4`, `gem`, the Homebrew and portable-Ruby gemspec locations in `macos/grype.json` |
-| Runner WebUtilities | `8.0.25`, `dotnet`, `Users/admin/actions-runner/bin/Runner.Worker.deps.json` |
 
 ## GCP provider-managed components retained during remediation
 
-On 2026-11-12, the GCP image remediation removed the optional Google Cloud CLI Snap, Snap runtime, OS Config agent and kernel diagnostic tools. The remaining exact-version rules in `cloud/grype.json` retain only the GCE guest agent, the running kernel/modules, Docker/containerd components and the official runner WebUtilities dependency required by the runner contract. Each rule is pinned to package name, version, type, location and advisory. Reassess each rule when the supplier publishes a fixed version or the image contract changes.
+On 2026-11-12, the GCP image remediation removed the optional Google Cloud CLI Snap, Snap runtime, OS Config agent and kernel diagnostic tools. The remaining exact-version rules in `cloud/grype.json` retain only the GCE guest agent, the running kernel/modules, and Docker/containerd components. Each rule is pinned to package name, version, type, location and advisory. Reassess each rule when the supplier publishes a fixed version or the image contract changes.

@@ -2201,17 +2201,6 @@
       }
     },
     {
-      "vulnerability": "GHSA-x33c-w48q-qrgc",
-      "namespace": "github:language:dotnet",
-      "reason": "Owner-approved retention (2026-11-12): preserve the exact supplier-managed or required Mac runner component Microsoft.AspNetCore.WebUtilities 8.0.25 at Users/admin/actions-runner/bin/Runner.Worker.deps.json. The component remains in the runner contract or Apple-managed system image while its fixed supplier release is unavailable. Reassess when the supplier publishes a fixed release or the component is removed from the contract. https://www.cve.org/CVERecord?id=GHSA-x33c-w48q-qrgc",
-      "package": {
-        "name": "^Microsoft\\.AspNetCore\\.WebUtilities$",
-        "version": "8.0.25",
-        "type": "dotnet",
-        "location": "Users/admin/actions-runner/bin/Runner.Worker.deps.json"
-      }
-    },
-    {
       "vulnerability": "GHSA-8474-xrp6-wh69",
       "namespace": "github:language:ruby",
       "reason": "Owner-approved retention (2026-11-12): preserve the exact supplier-managed or required Mac runner component activesupport 7.2.4 at opt/homebrew/lib/ruby/gems/3.4.0/specifications/activesupport-7.2.4.gemspec. The component remains in the runner contract or Apple-managed system image while its fixed supplier release is unavailable. Reassess when the supplier publishes a fixed release or the component is removed from the contract. https://www.cve.org/CVERecord?id=GHSA-8474-xrp6-wh69",

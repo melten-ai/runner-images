@@ -27567,17 +27567,6 @@
       }
     },
     {
-      "vulnerability": "GHSA-x33c-w48q-qrgc",
-      "namespace": "github:language:dotnet",
-      "reason": "Owner-approved retention (2026-11-12): preserve the exact provider-managed or required runner component Microsoft.AspNetCore.WebUtilities 8.0.25 at opt/actions-runner/bin/Runner.Worker.deps.json. The component is required for GCE lifecycle, Docker execution, or official Actions runner compatibility, and the current upstream/provider release has no usable fixed replacement in this image. Reassess when the supplier publishes a fixed version or the runner contract changes.",
-      "package": {
-        "name": "^Microsoft\\.AspNetCore\\.WebUtilities$",
-        "version": "8.0.25",
-        "type": "dotnet",
-        "location": "opt/actions-runner/bin/Runner.Worker.deps.json"
-      }
-    },
-    {
       "vulnerability": "CVE-2026-46300",
       "namespace": "nvd:cpe",
       "reason": "Owner-approved retention (2026-11-12): preserve the exact Azure provider-managed component linux-kernel 7.0.0-1017-azure at boot/vmlinuz-7.0.0-1017-azure. The image contract retains this supplier-managed or required runtime component while the upstream/provider fixed release is unavailable. Reassess when a fixed supplier release or a replacement contract is available.",
