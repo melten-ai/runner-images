@@ -251,6 +251,7 @@ def perform(root: Path, profile: str) -> None:
                     "melten-ai/runner-images",
                     "--ref",
                     "main",
+                    "--yaml",
                 ],
                 root,
                 env,
