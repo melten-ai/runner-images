@@ -3,22 +3,23 @@
 set -euo pipefail
 
 verify_guest_agent() {
-	local receipt="$HOME/.runner-image/guest-agent-build.json" binary expected version actual
+	local receipt="$HOME/.runner-image/guest-agent-build.json" binary expected version formula_version actual
 	binary=$(jq -er '.binary' "$receipt") || return 1
 	expected=$(jq -er '.binary_sha256' "$receipt") || return 1
 	version=$(jq -er '.version' "$receipt") || return 1
-	[[ "$binary" =~ ^/opt/homebrew/Cellar/tart-guest-agent/[0-9]+\.[0-9]+\.[0-9]+/bin/tart-guest-agent$ ]] || return 1
+	formula_version=$(jq -er '.formula_version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$receipt") || return 1
+	[ "$binary" = "/opt/homebrew/Cellar/tart-guest-agent/$formula_version/bin/tart-guest-agent" ] || return 1
 	[ -f "$binary" ] && [ ! -L "$binary" ] || return 1
 	actual=$(/usr/bin/shasum -a 256 "$binary") || return 1
 	[ "${actual%% *}" = "$expected" ] || return 1
 	actual=$("$binary" --version) || return 1
 	[[ "$actual" == "tart-guest-agent version $version-"* ]] || return 1
 	/usr/bin/codesign --verify --strict "$binary" || return 1
-	printf 'guest_agent_version=%s\nguest_agent_sha256=%s\n' "$version" "$expected"
+	printf 'guest_agent_version=%s\nguest_agent_formula_version=%s\nguest_agent_sha256=%s\n' "$version" "$formula_version" "$expected"
 }
 
 refresh_guest_agent() {
-	local work toolset go_version prefix binary source source_version identity version digest uid gid mode
+	local work toolset go_version prefix binary formula_version source source_version identity version digest uid gid mode
 	guest_agent_work=$(mktemp -d /private/tmp/runner-image-guest-agent.XXXXXX)
 	work=$guest_agent_work
 	trap 'chmod -R u+w "$guest_agent_work"; rm -rf "$guest_agent_work"' EXIT
@@ -35,10 +36,18 @@ refresh_guest_agent() {
 	go mod download -json github.com/cirruslabs/tart-guest-agent@latest >"$work/source.json"
 	source=$(jq -er '.Dir' "$work/source.json")
 	source_version=$(jq -er '.Version | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) | ltrimstr("v")' "$work/source.json")
-	[ "$binary" = "/opt/homebrew/Cellar/tart-guest-agent/$source_version/bin/tart-guest-agent" ] || {
-		echo 'The installed guest-agent formula must match the latest stable source release.' >&2
+	formula_version=${binary#/opt/homebrew/Cellar/tart-guest-agent/}
+	formula_version=${formula_version%%/*}
+	# The base image's formula (openai/tools tap) can lag the upstream release.
+	# Keep its Cellar location: the base template grants TCC permissions to that
+	# resolved path and launchd starts it through /opt/homebrew/bin. Install the
+	# latest stable source build there and record both versions, but never
+	# replace the formula with an older source release.
+	[ "$(printf '%s\n' "$formula_version" "$source_version" | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)" = "$source_version" ] || {
+		echo "The latest stable guest-agent source release $source_version is older than the installed formula $formula_version." >&2
 		exit 1
 	}
+	echo "Installed guest-agent formula $formula_version; building source release $source_version at its location." >&2
 	cp -R "$source" "$work/source"
 	chmod -R u+w "$work/source"
 	cd "$work/source"
@@ -64,8 +73,8 @@ refresh_guest_agent() {
 	digest=${digest%% *}
 	mkdir -p "$HOME/.runner-image"
 	jq -n --slurpfile source "$work/source.json" --slurpfile modules "$work/modules.json" \
-		--arg version "$version" --arg compiler "go$go_version" --arg binary "$binary" --arg digest "$digest" \
-		'{source:($source[0] | {Path,Version,Sum,GoModSum}),modules:$modules[0],version:$version,compiler:$compiler,binary:$binary,binary_sha256:$digest,upstream_tests:"passed",signature:"ad-hoc"}' >"$work/receipt.json"
+		--arg version "$version" --arg compiler "go$go_version" --arg binary "$binary" --arg formula_version "$formula_version" --arg digest "$digest" \
+		'{source:($source[0] | {Path,Version,Sum,GoModSum}),modules:$modules[0],version:$version,formula_version:$formula_version,compiler:$compiler,binary:$binary,binary_sha256:$digest,upstream_tests:"passed",signature:"ad-hoc"}' >"$work/receipt.json"
 	uid=$(/usr/bin/stat -f %u "$binary")
 	gid=$(/usr/bin/stat -f %g "$binary")
 	mode=$(/usr/bin/stat -f %Lp "$binary")
