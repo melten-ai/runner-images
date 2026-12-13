@@ -83,11 +83,12 @@ cmd python3.11-intel64
 cmd python3.12-intel64
 cmd python3.13-intel64
 cmd python3.14-intel64
-cmd python314
+cmd python315
 cmd sam
 cmd scalar
 cmd selenium-server
 cmd session-manager-plugin
+cmd update_rubygems
 cmd vcpkg
 cmd wires
 cmd yarn.cmd
