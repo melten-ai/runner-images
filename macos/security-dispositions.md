@@ -1,6 +1,6 @@
 # Mac vulnerability dispositions
 
-High/Critical findings outside explicit dispositions and [owner-accepted legacy-runtime risks](../security-exceptions.md) block publication. The scanner retains each accepted disposition and its reason in `ignoredMatches`; a disposition does not remove a package from the SBOM. The qualified source revision supplies the release scan policy.
+High/Critical findings outside explicit dispositions and [owner-accepted legacy-runtime risks](../security-exceptions.md) stay reported in the release vulnerability report. Since 2026-12-14 they no longer block publication ([Vulnerability gate exception](../README.md#vulnerability-gate-exception)); in this file, "blocking" means a finding stays reported. The scanner retains each accepted disposition and its reason in `ignoredMatches`; a disposition does not remove a package from the SBOM. The qualified source revision supplies the release scan policy.
 
 In addition to the platform-specific Python rules in [grype.json](grype.json), six rules cover fixes already present in exact Homebrew releases:
 

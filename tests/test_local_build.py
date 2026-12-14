@@ -160,6 +160,8 @@ def test_one_invocation_finishes_and_duplicate_invocation_is_noop(local, capsys)
     assert "sbom.syft.json" in " ".join(scan)
     assert scan[scan.index("--config") + 1] == "macos/grype.json"
     assert scan[scan.index("--file") + 1].endswith("/vulnerabilities.json")
+    # Findings are recorded as evidence and do not block publication.
+    assert "--fail-on" not in scan
     local_build.rebuild(root, "xcode")
     assert count(state, ["bash", "macos/build-image.sh"]) == 1
     assert count(state, ["gh", "workflow", "run"]) == 1
@@ -779,3 +781,13 @@ def test_cleanup_requires_the_released_candidate(local, capsys):
     local_build.rebuild(root, "xcode")
     assert value["image"] in state["images"]
     assert "not the released candidate" in capsys.readouterr().err
+
+
+def test_release_workflow_records_findings_without_blocking():
+    workflow = (
+        Path(__file__).resolve().parents[1] / ".github/workflows/release-tart.yml"
+    ).read_text()
+    scans = [line for line in workflow.splitlines() if "/bin/grype" in line]
+    assert len(scans) == 1
+    assert "--output json --file artifacts/release/vulnerabilities.json" in scans[0]
+    assert "--fail-on" not in workflow
