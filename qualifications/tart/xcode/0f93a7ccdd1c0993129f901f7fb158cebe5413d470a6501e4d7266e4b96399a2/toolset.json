@@ -1,0 +1,1209 @@
+{
+  "xcode": {
+    "default": "26.6",
+    "x64": {
+      "versions": [
+        {
+          "link": "26.6",
+          "filename": "Xcode_26.6_Universal",
+          "version": "26.6+17F113",
+          "sha256": "3f7e2985a080d6166f178034a76a7e7a24e5e64a31f36772f9a3f55e27c94591",
+          "install_runtimes": "none"
+        },
+        {
+          "link": "26.5",
+          "filename": "Xcode_26.5_Universal",
+          "version": "26.5+17F42",
+          "sha256": "49541f9381551936bd5ab95432337eb1040505edcf5c65a59f39e5cf95fc22c5",
+          "install_runtimes": "default"
+        },
+        {
+          "link": "26.4.1",
+          "filename": "Xcode_26.4.1_Universal",
+          "version": "26.4.1+17E202",
+          "symlinks": [
+            "26.4"
+          ],
+          "sha256": "e2698ef350e5b38740132b1110d02bd22a1feb928c3e019c168d373ce00e3ffa",
+          "install_runtimes": "default"
+        },
+        {
+          "link": "26.3",
+          "filename": "Xcode_26.3_Universal",
+          "version": "26.3+17C529",
+          "sha256": "cf87232e0419785170edcfa070b750f28808ec00b489ab540c08b7d197c79ae4",
+          "install_runtimes": "none"
+        },
+        {
+          "link": "26.2",
+          "filename": "Xcode_26.2_Universal",
+          "version": "26.2+17C52",
+          "sha256": "8f29ab6a9ac6670d3cf53545ffdb1c317d11607fa8db38fc56d3391df7783fbd",
+          "install_runtimes": [
+            {
+              "iOS": [
+                "26.2"
+              ]
+            },
+            {
+              "watchOS": [
+                "default"
+              ]
+            },
+            {
+              "tvOS": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "link": "26.1.1",
+          "filename": "Xcode_26.1.1_Universal",
+          "version": "26.1.1+17B100",
+          "symlinks": [
+            "26.1"
+          ],
+          "sha256": "ed55d55fa28455c11a65e0809ba8fdf7d83fdeb268aabf9af7fcc1ee911543eb",
+          "install_runtimes": "none"
+        },
+        {
+          "link": "26.0.1",
+          "filename": "Xcode_26.0.1_Universal",
+          "version": "26.0.1+17A400",
+          "symlinks": [
+            "26.0"
+          ],
+          "sha256": "9881c457068c86ac91e94cca2d7116dfd01cb7179c22b0863b63c7f3bb7e7695",
+          "install_runtimes": "none"
+        }
+      ]
+    },
+    "arm64": {
+      "versions": [
+        {
+          "link": "26.6",
+          "filename": "Xcode_26.6_Universal",
+          "version": "26.6+17F113",
+          "sha256": "3f7e2985a080d6166f178034a76a7e7a24e5e64a31f36772f9a3f55e27c94591",
+          "install_runtimes": "none"
+        },
+        {
+          "link": "26.5",
+          "filename": "Xcode_26.5_Universal",
+          "version": "26.5+17F42",
+          "sha256": "49541f9381551936bd5ab95432337eb1040505edcf5c65a59f39e5cf95fc22c5",
+          "install_runtimes": "default"
+        },
+        {
+          "link": "26.4.1",
+          "filename": "Xcode_26.4.1_Universal",
+          "version": "26.4.1+17E202",
+          "symlinks": [
+            "26.4"
+          ],
+          "sha256": "e2698ef350e5b38740132b1110d02bd22a1feb928c3e019c168d373ce00e3ffa",
+          "install_runtimes": "default"
+        },
+        {
+          "link": "26.3",
+          "filename": "Xcode_26.3_Universal",
+          "version": "26.3+17C529",
+          "sha256": "cf87232e0419785170edcfa070b750f28808ec00b489ab540c08b7d197c79ae4",
+          "install_runtimes": "none"
+        },
+        {
+          "link": "26.2",
+          "filename": "Xcode_26.2_Universal",
+          "version": "26.2+17C52",
+          "sha256": "8f29ab6a9ac6670d3cf53545ffdb1c317d11607fa8db38fc56d3391df7783fbd",
+          "install_runtimes": [
+            {
+              "iOS": [
+                "26.2"
+              ]
+            },
+            {
+              "watchOS": [
+                "default"
+              ]
+            },
+            {
+              "tvOS": [
+                "default"
+              ]
+            },
+            {
+              "visionOS": [
+                "default"
+              ]
+            }
+          ]
+        },
+        {
+          "link": "26.1.1",
+          "filename": "Xcode_26.1.1_Universal",
+          "version": "26.1.1+17B100",
+          "symlinks": [
+            "26.1"
+          ],
+          "sha256": "ed55d55fa28455c11a65e0809ba8fdf7d83fdeb268aabf9af7fcc1ee911543eb",
+          "install_runtimes": "none"
+        },
+        {
+          "link": "26.0.1",
+          "filename": "Xcode_26.0.1_Universal",
+          "version": "26.0.1+17A400",
+          "symlinks": [
+            "26.0"
+          ],
+          "sha256": "9881c457068c86ac91e94cca2d7116dfd01cb7179c22b0863b63c7f3bb7e7695",
+          "install_runtimes": "none"
+        }
+      ]
+    }
+  },
+  "java": {
+    "x64": {
+      "default": "21",
+      "versions": [
+        "11",
+        "17",
+        "21",
+        "25"
+      ]
+    },
+    "arm64": {
+      "default": "21",
+      "versions": [
+        "11",
+        "17",
+        "21",
+        "25"
+      ]
+    }
+  },
+  "android": {
+    "cmdline-tools": "commandlinetools-mac_x86_64-17093898_latest.zip",
+    "sdk-tools": "sdk-tools-darwin-4333796.zip",
+    "platform_min_version": "35",
+    "build_tools_min_version": "35.0.0",
+    "extras": [
+      "android;m2repository",
+      "google;m2repository",
+      "google;google_play_services"
+    ],
+    "addons": [],
+    "additional_tools": [
+      "cmake;3.31.5",
+      "cmake;4.1.2"
+    ],
+    "ndk": {
+      "default": "27",
+      "versions": [
+        "27",
+        "28",
+        "29"
+      ]
+    }
+  },
+  "powershellModules": [
+    {
+      "name": "Az",
+      "versions": [
+        "15.6.1"
+      ]
+    },
+    {
+      "name": "Pester",
+      "versions": [
+        "5.9.0"
+      ]
+    },
+    {
+      "name": "PSScriptAnalyzer"
+    }
+  ],
+  "brew": {
+    "common_packages": [
+      "ant",
+      "aria2",
+      "azure-cli",
+      "bazelisk",
+      "carthage",
+      "cmake",
+      "gh",
+      "gnupg",
+      "gnu-tar",
+      "kotlin",
+      "libpq",
+      "libsodium",
+      "openssl@3",
+      "openssl@4",
+      "p7zip",
+      "perl",
+      "pkgconf",
+      "swiftformat",
+      "tcl-tk@8",
+      "zstd",
+      "ninja",
+      "gmp",
+      "yq",
+      "unxip",
+      "xcbeautify",
+      "xcodes"
+    ],
+    "cask_packages": []
+  },
+  "gcc": {
+    "versions": [
+      "13",
+      "14",
+      "15"
+    ]
+  },
+  "dotnet": {
+    "arch": {
+      "x64": {
+        "versions": [
+          "8.0",
+          "9.0",
+          "10.0",
+          "11.0"
+        ]
+      },
+      "arm64": {
+        "versions": [
+          "8.0",
+          "9.0",
+          "10.0",
+          "11.0"
+        ]
+      }
+    }
+  },
+  "ruby": {
+    "default": "3.4",
+    "rubygems": [
+      "multi_json",
+      "cocoapods",
+      "bundler",
+      "fastlane"
+    ]
+  },
+  "toolcache": [
+    {
+      "name": "Python",
+      "url": "https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json",
+      "platform": "darwin",
+      "arch": {
+        "x64": {
+          "versions": [
+            "3.11.*",
+            "3.12.*",
+            "3.13.*",
+            "3.14.*",
+            "3.15.*"
+          ]
+        },
+        "arm64": {
+          "versions": [
+            "3.11.*",
+            "3.12.*",
+            "3.13.*",
+            "3.14.*",
+            "3.15.*"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Node",
+      "url": "https://raw.githubusercontent.com/actions/node-versions/main/versions-manifest.json",
+      "platform": "darwin",
+      "arch": {
+        "x64": {
+          "versions": [
+            "22.*",
+            "24.19.*"
+          ]
+        },
+        "arm64": {
+          "versions": [
+            "22.*",
+            "24.*"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Go",
+      "url": "https://raw.githubusercontent.com/actions/go-versions/main/versions-manifest.json",
+      "platform": "darwin",
+      "arch": {
+        "x64": {
+          "variable_template": "GOROOT_{0}_{1}_X64",
+          "versions": [
+            "1.25.*",
+            "1.26.*",
+            "1.27.*"
+          ]
+        },
+        "arm64": {
+          "variable_template": "GOROOT_{0}_{1}_ARM64",
+          "versions": [
+            "1.26.12",
+            "1.27.5"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ruby",
+      "arch": {
+        "x64": {
+          "versions": [
+            "3.2.*",
+            "3.3.*",
+            "3.4.*",
+            "4.0.*"
+          ]
+        },
+        "arm64": {
+          "versions": [
+            "3.2.*",
+            "3.3.*",
+            "3.4.*",
+            "4.0.*"
+          ]
+        }
+      }
+    }
+  ],
+  "node": {
+    "default": "24"
+  },
+  "llvm": {
+    "version": "20"
+  },
+  "php": {
+    "version": "8.5"
+  },
+  "pwsh": {
+    "version": "7.6"
+  },
+  "runner_image_omissions": [
+    "packer",
+    "syft"
+  ],
+  "runner_image_go_policy": {
+    "source": "https://go.dev/dl/?mode=json",
+    "versions": [
+      "1.26.12",
+      "1.27.5"
+    ]
+  },
+  "runner_image_guest_agent_policy": {
+    "source": {
+      "Path": "github.com/cirruslabs/tart-guest-agent",
+      "Version": "v0.16.0",
+      "Sum": "h1:cyTQDXWs/1NtXmxOgTaXLnl/GMkMwS6oukyUXJ0clOE=",
+      "GoModSum": "h1:pYBRhMUYeyjAwwiSJWNWbCfHlWkrCXQMyVHdVmNKdq0="
+    },
+    "modules": [
+      {
+        "Path": "github.com/cirruslabs/tart-guest-agent",
+        "Version": null,
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "cel.dev/expr",
+        "Version": "v0.25.3",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "cloud.google.com/go/compute/metadata",
+        "Version": "v0.9.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/BurntSushi/xgb",
+        "Version": "v0.0.0-20160522181843-27f122750802",
+        "Sum": null,
+        "GoModSum": "h1:IVnqGOEym/WlBOVXweHU+Q+/VP0lqqI8lqeDx9IjBqo="
+      },
+      {
+        "Path": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+        "Version": "v1.35.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/Masterminds/semver/v3",
+        "Version": "v3.5.0",
+        "Sum": "h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=",
+        "GoModSum": "h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM="
+      },
+      {
+        "Path": "github.com/cenkalti/backoff/v5",
+        "Version": "v5.0.3",
+        "Sum": "h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=",
+        "GoModSum": "h1:rkhZdG3JZukswDf7f0cwqPNk4K0sa+F97BxZthm/crw="
+      },
+      {
+        "Path": "github.com/cespare/xxhash/v2",
+        "Version": "v2.3.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/cncf/xds/go",
+        "Version": "v0.0.0-20260202195803-dba9d589def2",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/cpuguy83/go-md2man/v2",
+        "Version": "v2.0.6",
+        "Sum": null,
+        "GoModSum": "h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g="
+      },
+      {
+        "Path": "github.com/creack/pty",
+        "Version": "v1.1.24",
+        "Sum": "h1:bJrF4RRfyJnbTJqzRLHzcGaZK1NeM5kTC9jGgovnR1s=",
+        "GoModSum": "h1:08sCNb52WyoAwi2QDyzUCTgcvVFhUzewun7wtTfvcwE="
+      },
+      {
+        "Path": "github.com/davecgh/go-spew",
+        "Version": "v1.1.1",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/ebitengine/purego",
+        "Version": "v0.10.1",
+        "Sum": "h1:dewVBCBT2GaMu1SrNTYxQhgQBethzfhiwvZiLGP/qyY=",
+        "GoModSum": "h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ="
+      },
+      {
+        "Path": "github.com/envoyproxy/go-control-plane",
+        "Version": "v0.14.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/envoyproxy/go-control-plane/envoy",
+        "Version": "v1.39.1-0.20260819172001-e6e3fd93e4be",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/envoyproxy/go-control-plane/ratelimit",
+        "Version": "v0.1.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/envoyproxy/protoc-gen-validate",
+        "Version": "v1.3.3",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/go-jose/go-jose/v4",
+        "Version": "v4.1.4",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/go-logr/logr",
+        "Version": "v1.4.4",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/go-logr/stdr",
+        "Version": "v1.2.2",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/golang/glog",
+        "Version": "v1.2.5",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/golang/protobuf",
+        "Version": "v1.5.4",
+        "Sum": "h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=",
+        "GoModSum": "h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps="
+      },
+      {
+        "Path": "github.com/google/go-cmp",
+        "Version": "v0.7.0",
+        "Sum": "h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=",
+        "GoModSum": "h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU="
+      },
+      {
+        "Path": "github.com/google/uuid",
+        "Version": "v1.6.0",
+        "Sum": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+        "GoModSum": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo="
+      },
+      {
+        "Path": "github.com/hashicorp/go-version",
+        "Version": "v1.9.0",
+        "Sum": "h1:CeOIz6k+LoN3qX9Z0tyQrPtiB1DFYRPfCIBtaXPSCnA=",
+        "GoModSum": "h1:fltr4n8CU8Ke44wwGCBoEymUuxUHl09ZGVZPK5anwXA="
+      },
+      {
+        "Path": "github.com/inconshreveable/mousetrap",
+        "Version": "v1.1.0",
+        "Sum": "h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=",
+        "GoModSum": "h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw="
+      },
+      {
+        "Path": "github.com/jessevdk/go-flags",
+        "Version": "v1.4.0",
+        "Sum": null,
+        "GoModSum": "h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJSGM75WSRxI="
+      },
+      {
+        "Path": "github.com/kr/text",
+        "Version": "v0.2.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/planetscale/vtprotobuf",
+        "Version": "v0.6.1-0.20240319094008-0393e58bdf10",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/pmezard/go-difflib",
+        "Version": "v1.0.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/puzpuzpuz/xsync/v4",
+        "Version": "v4.5.1",
+        "Sum": "h1:now61jd6fUQeohOXOb5+lXwyc8CXSCN4Y43RTITVq30=",
+        "GoModSum": "h1:VJDmTCJMBt8igNxnkQd86r+8KUeN1quSfNKu5bLYFQo="
+      },
+      {
+        "Path": "github.com/russross/blackfriday/v2",
+        "Version": "v2.1.0",
+        "Sum": null,
+        "GoModSum": "h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM="
+      },
+      {
+        "Path": "github.com/samber/lo",
+        "Version": "v1.53.0",
+        "Sum": "h1:t975lj2py4kJPQ6haz1QMgtId2gtmfktACxIXArw3HM=",
+        "GoModSum": "h1:4+MXEGsJzbKGaUEQFKBq2xtfuznW9oz/WrgyzMzRoM0="
+      },
+      {
+        "Path": "github.com/spf13/cobra",
+        "Version": "v1.10.2",
+        "Sum": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+        "GoModSum": "h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiTUUS4="
+      },
+      {
+        "Path": "github.com/spf13/pflag",
+        "Version": "v1.0.9",
+        "Sum": "h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=",
+        "GoModSum": "h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg="
+      },
+      {
+        "Path": "github.com/spiffe/go-spiffe/v2",
+        "Version": "v2.8.1",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/stretchr/objx",
+        "Version": "v0.5.3",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/stretchr/testify",
+        "Version": "v1.12.1",
+        "Sum": "h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=",
+        "GoModSum": "h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg="
+      },
+      {
+        "Path": "go.opentelemetry.io/auto/sdk",
+        "Version": "v1.2.1",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.opentelemetry.io/contrib/detectors/gcp",
+        "Version": "v1.45.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.opentelemetry.io/otel",
+        "Version": "v1.45.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.opentelemetry.io/otel/metric",
+        "Version": "v1.45.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.opentelemetry.io/otel/sdk",
+        "Version": "v1.45.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.opentelemetry.io/otel/sdk/metric",
+        "Version": "v1.45.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.opentelemetry.io/otel/trace",
+        "Version": "v1.45.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "go.uber.org/goleak",
+        "Version": "v1.3.0",
+        "Sum": "h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=",
+        "GoModSum": "h1:CoHD4mav9JJNrW/WLlf7HGZPjdw8EucARQHekz1X6bE="
+      },
+      {
+        "Path": "go.uber.org/multierr",
+        "Version": "v1.10.0",
+        "Sum": "h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=",
+        "GoModSum": "h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y="
+      },
+      {
+        "Path": "go.uber.org/zap",
+        "Version": "v1.28.0",
+        "Sum": "h1:IZzaP1Fv73/T/pBMLk4VutPl36uNC+OSUh3JLG3FIjo=",
+        "GoModSum": "h1:rDLpOi171uODNm/mxFcuYWxDsqWSAVkFdX4XojSKg/Q="
+      },
+      {
+        "Path": "go.yaml.in/yaml/v3",
+        "Version": "v3.0.5",
+        "Sum": "h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=",
+        "GoModSum": "h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg="
+      },
+      {
+        "Path": "golang.design/x/clipboard",
+        "Version": "v0.11.0",
+        "Sum": "h1:kEKLOBEffOeIBNI7tyKnQzgSkKWX8XTHooVde1C8O7Q=",
+        "GoModSum": "h1:s0pwrtA3Q9fgnVtGDmP5ZK/pp55cQKB23esKsjwWhWM="
+      },
+      {
+        "Path": "golang.design/x/x11",
+        "Version": "v0.2.0",
+        "Sum": "h1:Uiwu2guGihsJX/ZCzpoDPFz5gR/Qntm08mvoBCmRydo=",
+        "GoModSum": "h1:/5q1mFkdc1rL8mvB7DsQFi6as4tIkBv4FXjcP07mrkE="
+      },
+      {
+        "Path": "golang.org/x/crypto",
+        "Version": "v0.61.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/exp",
+        "Version": "v0.0.0-20190731235908-ec7cb31e5a56",
+        "Sum": "h1:estk1glOnSVeJ9tdEZZc5mAMDZk5lNJNyJ6DvrBkTEU=",
+        "GoModSum": "h1:JhuoJpWY28nO4Vef9tZUw9qufEGTyX1+7lmHxV5q5G4="
+      },
+      {
+        "Path": "golang.org/x/exp/shiny",
+        "Version": "v0.0.0-20250606033433-dcc06ee1d476",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/image",
+        "Version": "v0.49.0",
+        "Sum": "h1:Qtqdy1fMtVp/Lg1555q6Xv/m6KmImY62ehi5b+qsbxI=",
+        "GoModSum": "h1:Z/n6QWDp5NMaE+pq/cGnoSYXTDNMrrvXbw32qa2azgM="
+      },
+      {
+        "Path": "golang.org/x/mobile",
+        "Version": "v0.0.0-20250606033058-a2a15c67f36f",
+        "Sum": "h1:/n+PL2HlfqeSiDCuhdBbRNlGS/g2fM4OHufalHaTVG8=",
+        "GoModSum": "h1:ESkJ836Z6LpG6mTVAhA48LpfW/8fNR0ifStlH2axyfg="
+      },
+      {
+        "Path": "golang.org/x/mod",
+        "Version": "v0.43.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/net",
+        "Version": "v0.65.0",
+        "Sum": "h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=",
+        "GoModSum": "h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ="
+      },
+      {
+        "Path": "golang.org/x/oauth2",
+        "Version": "v0.36.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/sync",
+        "Version": "v0.25.0",
+        "Sum": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+        "GoModSum": "h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0="
+      },
+      {
+        "Path": "golang.org/x/sys",
+        "Version": "v0.51.0",
+        "Sum": "h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=",
+        "GoModSum": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og="
+      },
+      {
+        "Path": "golang.org/x/term",
+        "Version": "v0.49.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/text",
+        "Version": "v0.45.0",
+        "Sum": "h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=",
+        "GoModSum": "h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU="
+      },
+      {
+        "Path": "golang.org/x/tools",
+        "Version": "v0.53.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "gonum.org/v1/gonum",
+        "Version": "v0.17.0",
+        "Sum": "h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=",
+        "GoModSum": "h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E="
+      },
+      {
+        "Path": "google.golang.org/genproto/googleapis/api",
+        "Version": "v0.0.0-20260817212433-ac3dfec99bb1",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "google.golang.org/genproto/googleapis/rpc",
+        "Version": "v0.0.0-20260817212433-ac3dfec99bb1",
+        "Sum": "h1:utmqiUzZAEINbLmRyAt1QjVkMyLQ+lvIwCpLaB1rZfw=",
+        "GoModSum": "h1:4Hqkh8ycfw05ld/3BWL7rJOSfebL2Q+DVDeRgYgxUU8="
+      },
+      {
+        "Path": "google.golang.org/grpc",
+        "Version": "v1.85.0",
+        "Sum": "h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=",
+        "GoModSum": "h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ="
+      },
+      {
+        "Path": "google.golang.org/protobuf",
+        "Version": "v1.36.12",
+        "Sum": "h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=",
+        "GoModSum": "h1:HTf+CrKn2C3g5S8VImy6tdcUvCska2kB7j23XfzDpco="
+      },
+      {
+        "Path": "gopkg.in/check.v1",
+        "Version": "v0.0.0-20161208181325-20d25e280405",
+        "Sum": null,
+        "GoModSum": "h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0="
+      },
+      {
+        "Path": "gopkg.in/yaml.v1",
+        "Version": "v1.0.0-20140924161607-9f9df34309c0",
+        "Sum": null,
+        "GoModSum": "h1:WDnlLJ4WF5VGsH/HVa3CI79GS0ol3YnhVnKP89i0kNg="
+      },
+      {
+        "Path": "gopkg.in/yaml.v3",
+        "Version": "v3.0.1",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "howett.net/plist",
+        "Version": "v1.0.1",
+        "Sum": "h1:37GdZ8tP09Q35o9ych3ehygcsL+HqKSwzctveSlarvM=",
+        "GoModSum": "h1:lqaXoTrLY4hg8tnEzNru53gicrbv7rrk+2xJA/7hw9g="
+      }
+    ],
+    "version": "0.16.0+melten.b0cdeda5f873",
+    "formula_version": "0.15.0",
+    "compiler": "go1.27.5",
+    "binary": "/opt/homebrew/Cellar/tart-guest-agent/0.15.0/bin/tart-guest-agent",
+    "binary_sha256": "5ebd8928a8889cf6aa816e88be5f126650be26e5d06a8756ae24df8042ffae38",
+    "upstream_tests": "passed",
+    "signature": "ad-hoc"
+  },
+  "runner_image_git_lfs_policy": {
+    "source": {
+      "Path": "github.com/git-lfs/git-lfs/v3",
+      "Version": "v3.8.1",
+      "Sum": "h1:SzfllBjlYuSaswBmhUeDPGgXSA74aIQ3/QHxbZmyyfM=",
+      "GoModSum": "h1:kSY6/Kxg4188dqQftALR9vAaA/Ivp1bV8cN8OtPTgQE="
+    },
+    "modules": [
+      {
+        "Path": "github.com/git-lfs/git-lfs/v3",
+        "Version": null,
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/alexbrainman/sspi",
+        "Version": "v0.0.0-20210105120005-909beea2cc74",
+        "Sum": "h1:Kk6a4nehpJ3UuJRqlA3JxYxBZEqCeOmATOvrbT4p9RA=",
+        "GoModSum": "h1:cEWa1LVoE5KvSD9ONXsZrj0z6KqySlCCNKHlLzbqAt4="
+      },
+      {
+        "Path": "github.com/avast/retry-go",
+        "Version": "v3.0.0+incompatible",
+        "Sum": "h1:4SOWQ7Qs+oroOTQOYnAHqelpCO0biHSxpiH9JdtuBj0=",
+        "GoModSum": "h1:XtSnn+n/sHqQIpZ10K1qAevBhOOCWBLXXy3hyiqqBrY="
+      },
+      {
+        "Path": "github.com/cpuguy83/go-md2man/v2",
+        "Version": "v2.0.6",
+        "Sum": null,
+        "GoModSum": "h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g="
+      },
+      {
+        "Path": "github.com/davecgh/go-spew",
+        "Version": "v1.1.1",
+        "Sum": "h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=",
+        "GoModSum": "h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38="
+      },
+      {
+        "Path": "github.com/dpotapov/go-spnego",
+        "Version": "v0.0.0-20210315154721-298b63a54430",
+        "Sum": "h1:oempk9HjNt6rVKyKmpdnoN7XABQv3SXLWu3pxUI7Vlk=",
+        "GoModSum": "h1:AVSs/gZKt1bOd2AhkhbS7Qh56Hv7klde22yXVbwYJhc="
+      },
+      {
+        "Path": "github.com/git-lfs/gitobj/v2",
+        "Version": "v2.1.1",
+        "Sum": "h1:tf/VU6zL1kxa3he+nf6FO/syX+LGkm6WGDsMpfuXV7Q=",
+        "GoModSum": "h1:q6aqxl6Uu3gWsip5GEKpw+7459F97er8COmU45ncAxw="
+      },
+      {
+        "Path": "github.com/git-lfs/go-netrc",
+        "Version": "v0.0.0-20250218165306-ba0029b43d11",
+        "Sum": "h1:LotqdxyBRc7u2fxoBrzW6Mn3ZBvv7FlcBPlAa10DKAg=",
+        "GoModSum": "h1:GTFwpcANSAXgAw+IaUFijK1DZFT0D1x0Wh9rG+Fa814="
+      },
+      {
+        "Path": "github.com/git-lfs/pktline",
+        "Version": "v0.0.0-20210330133718-06e9096e2825",
+        "Sum": "h1:riQhgheTL7tMF4d5raz9t3+IzoR1i1wqxE1kZC6dY+U=",
+        "GoModSum": "h1:fenKRzpXDjNpsIBhuhUzvjCKlDjKam0boRAenTE0Q6A="
+      },
+      {
+        "Path": "github.com/git-lfs/wildmatch/v2",
+        "Version": "v2.0.1",
+        "Sum": "h1:Ds+aobrV5bK0wStILUOn9irllPyf9qrFETbKzwzoER8=",
+        "GoModSum": "h1:EVqonpk9mXbREP3N8UkwoWdrF249uHpCUo5CPXY81gw="
+      },
+      {
+        "Path": "github.com/golang/groupcache",
+        "Version": "v0.0.0-20241129210726-2c02b8208cf8",
+        "Sum": "h1:f+oWsMOmNPc8JmEHVZIycC7hBoQxHH9pNKQORJNozsQ=",
+        "GoModSum": "h1:wcDNUvekVysuuOpQKo3191zZyTpiI6se1N1ULghS0sw="
+      },
+      {
+        "Path": "github.com/golang/protobuf",
+        "Version": "v1.5.4",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/google/shlex",
+        "Version": "v0.0.0-20191202100458-e7afc7fbc510",
+        "Sum": "h1:El6M4kTTCOh6aBiKaUGG7oYTSPP8MxqL4YI3kZKwcP4=",
+        "GoModSum": "h1:pupxD2MaaD3pAXIBCelhxNneeOaAeabZDe5s4K6zSpQ="
+      },
+      {
+        "Path": "github.com/gorilla/securecookie",
+        "Version": "v1.1.1",
+        "Sum": "h1:miw7JPhV+b/lAHSXz4qd/nN9jRiAFV5FwjeKyCS8BvQ=",
+        "GoModSum": "h1:ra0sb63/xPlUeL+yeDciTfxMRAA+MP+HVt/4epWDjd4="
+      },
+      {
+        "Path": "github.com/gorilla/sessions",
+        "Version": "v1.2.1",
+        "Sum": "h1:DHd3rPN5lE3Ts3D8rKkQ8x/0kqfeNmBAaiSi+o7FsgI=",
+        "GoModSum": "h1:dk2InVEVJ0sfLlnXv9EAgkf6ecYs/i80K/zI+bUmuGM="
+      },
+      {
+        "Path": "github.com/hashicorp/go-uuid",
+        "Version": "v1.0.2",
+        "Sum": "h1:cfejS+Tpcp13yd5nYHWDI6qVCny6wyX2Mt5SGur2IGE=",
+        "GoModSum": "h1:6SBZvOh/SIDV7/2o3Jml5SYk/TvGqwFJ/bN7x4byOro="
+      },
+      {
+        "Path": "github.com/inconshreveable/mousetrap",
+        "Version": "v1.1.0",
+        "Sum": "h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=",
+        "GoModSum": "h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw="
+      },
+      {
+        "Path": "github.com/jcmturner/aescts/v2",
+        "Version": "v2.0.0",
+        "Sum": "h1:9YKLH6ey7H4eDBXW8khjYslgyqG2xZikXP0EQFKrle8=",
+        "GoModSum": "h1:AiaICIRyfYg35RUkr8yESTqvSy7csK90qZ5xfvvsoNs="
+      },
+      {
+        "Path": "github.com/jcmturner/dnsutils/v2",
+        "Version": "v2.0.0",
+        "Sum": "h1:lltnkeZGL0wILNvrNiVCR6Ro5PGU/SeBvVO/8c/iPbo=",
+        "GoModSum": "h1:b0TnjGOvI/n42bZa+hmXL+kFJZsFT7G4t3HTlQ184QM="
+      },
+      {
+        "Path": "github.com/jcmturner/gofork",
+        "Version": "v1.0.0",
+        "Sum": "h1:J7uCkflzTEhUZ64xqKnkDxq3kzc96ajM1Gli5ktUem8=",
+        "GoModSum": "h1:MK8+TM0La+2rjBD4jE12Kj1pCCxK7d2LK/UM3ncEo0o="
+      },
+      {
+        "Path": "github.com/jcmturner/goidentity/v6",
+        "Version": "v6.0.1",
+        "Sum": "h1:VKnZd2oEIMorCTsFBnJWbExfNN7yZr3EhJAxwOkZg6o=",
+        "GoModSum": "h1:X1YW3bgtvwAXju7V3LCIMpY0Gbxyjn/mY9zx4tFonSg="
+      },
+      {
+        "Path": "github.com/jcmturner/gokrb5/v8",
+        "Version": "v8.4.2",
+        "Sum": "h1:6ZIM6b/JJN0X8UM43ZOM6Z4SJzla+a/u7scXFJzodkA=",
+        "GoModSum": "h1:sb+Xq/fTY5yktf/VxLsE3wlfPqQjp0aWNYyvBVK62bc="
+      },
+      {
+        "Path": "github.com/jcmturner/rpc/v2",
+        "Version": "v2.0.3",
+        "Sum": "h1:7FXXj8Ti1IaVFpSAziCZWNzbNuZmnvw/i6CqLNdWfZY=",
+        "GoModSum": "h1:VUJYCIDm3PVOEHw8sgt091/20OJjskO/YJki3ELg/Hc="
+      },
+      {
+        "Path": "github.com/jmhodges/clock",
+        "Version": "v1.2.0",
+        "Sum": "h1:eq4kys+NI0PLngzaHEe7AmPT90XMGIEySD1JfV1PDIs=",
+        "GoModSum": "h1:qKjhA7x7u/lQpPB1XAqX1b1lCI/w3/fNuYpI/ZjLynI="
+      },
+      {
+        "Path": "github.com/klauspost/compress",
+        "Version": "v1.21.0",
+        "Sum": "h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=",
+        "GoModSum": "h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI="
+      },
+      {
+        "Path": "github.com/leonelquinteros/gotext",
+        "Version": "v1.7.2",
+        "Sum": "h1:bDPndU8nt+/kRo1m4l/1OXiiy2v7Z7dfPQ9+YP7G1Mc=",
+        "GoModSum": "h1:9/haCkm5P7Jay1sxKDGJ5WIg4zkz8oZKw4ekNpALob8="
+      },
+      {
+        "Path": "github.com/mattn/go-isatty",
+        "Version": "v0.0.24",
+        "Sum": "h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=",
+        "GoModSum": "h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A="
+      },
+      {
+        "Path": "github.com/olekukonko/ts",
+        "Version": "v0.0.0-20171002115256-78ecb04241c0",
+        "Sum": "h1:LiZB1h0GIcudcDci2bxbqI6DXV8bF8POAnArqvRrIyw=",
+        "GoModSum": "h1:F/7q8/HZz+TXjlsoZQQKVYvXTZaFH4QRa3y+j1p7MS0="
+      },
+      {
+        "Path": "github.com/pkg/errors",
+        "Version": "v0.9.1",
+        "Sum": "h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=",
+        "GoModSum": "h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0="
+      },
+      {
+        "Path": "github.com/pmezard/go-difflib",
+        "Version": "v1.0.0",
+        "Sum": "h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=",
+        "GoModSum": "h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4="
+      },
+      {
+        "Path": "github.com/rubyist/tracerx",
+        "Version": "v0.0.0-20170927163412-787959303086",
+        "Sum": "h1:mncRSDOqYCng7jOD+Y6+IivdRI6Kzv2BLWYkWkdQfu0=",
+        "GoModSum": "h1:YpdgDXpumPB/+EGmGTYHeiW/0QVFRzBYTNFaxWfPDk4="
+      },
+      {
+        "Path": "github.com/russross/blackfriday/v2",
+        "Version": "v2.1.0",
+        "Sum": null,
+        "GoModSum": "h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM="
+      },
+      {
+        "Path": "github.com/spf13/cobra",
+        "Version": "v1.10.2",
+        "Sum": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+        "GoModSum": "h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiTUUS4="
+      },
+      {
+        "Path": "github.com/spf13/pflag",
+        "Version": "v1.0.9",
+        "Sum": "h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=",
+        "GoModSum": "h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg="
+      },
+      {
+        "Path": "github.com/ssgelm/cookiejarparser",
+        "Version": "v1.0.1",
+        "Sum": "h1:cRdXauUbOTFzTPJFaeiWbHnQ+tRGlpKKzvIK9PUekE4=",
+        "GoModSum": "h1:DUfC0mpjIzlDN7DzKjXpHj0qMI5m9VrZuz3wSlI+OEI="
+      },
+      {
+        "Path": "github.com/stretchr/objx",
+        "Version": "v0.5.2",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "github.com/stretchr/testify",
+        "Version": "v1.11.1",
+        "Sum": "h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=",
+        "GoModSum": "h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U="
+      },
+      {
+        "Path": "github.com/xeipuuv/gojsonpointer",
+        "Version": "v0.0.0-20180127040702-4e3ac2762d5f",
+        "Sum": "h1:J9EGpcZtP0E/raorCMxlFGSTBrsSlaDGf3jU/qvAE2c=",
+        "GoModSum": "h1:N2zxlSyiKSe5eX1tZViRH5QA0qijqEDrYZiPEAiq3wU="
+      },
+      {
+        "Path": "github.com/xeipuuv/gojsonreference",
+        "Version": "v0.0.0-20180127040603-bd5ef7bd5415",
+        "Sum": "h1:EzJWgHovont7NscjpAxXsDA8S8BMYve8Y5+7cuRE7R0=",
+        "GoModSum": "h1:GwrjFmJcFw6At/Gs6z4yjiIwzuJ1/+UwLxMQDVQXShQ="
+      },
+      {
+        "Path": "github.com/xeipuuv/gojsonschema",
+        "Version": "v1.2.0",
+        "Sum": "h1:LhYJRs+L4fBtjZUfuSZIKGeVu0QRy8e5Xi7D17UxZ74=",
+        "GoModSum": "h1:anYRn/JVcOK2ZgGU+IjEV4nwlhoK5sQluxsYJ78Id3Y="
+      },
+      {
+        "Path": "go.yaml.in/yaml/v3",
+        "Version": "v3.0.4",
+        "Sum": null,
+        "GoModSum": "h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg="
+      },
+      {
+        "Path": "golang.org/x/crypto",
+        "Version": "v0.61.0",
+        "Sum": "h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=",
+        "GoModSum": "h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs="
+      },
+      {
+        "Path": "golang.org/x/lint",
+        "Version": "v0.0.0-20241112194109-818c5a804067",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/mod",
+        "Version": "v0.43.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/net",
+        "Version": "v0.65.0",
+        "Sum": "h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=",
+        "GoModSum": "h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ="
+      },
+      {
+        "Path": "golang.org/x/sync",
+        "Version": "v0.25.0",
+        "Sum": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+        "GoModSum": "h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0="
+      },
+      {
+        "Path": "golang.org/x/sys",
+        "Version": "v0.51.0",
+        "Sum": "h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=",
+        "GoModSum": "h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og="
+      },
+      {
+        "Path": "golang.org/x/term",
+        "Version": "v0.49.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "golang.org/x/text",
+        "Version": "v0.45.0",
+        "Sum": "h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=",
+        "GoModSum": "h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU="
+      },
+      {
+        "Path": "golang.org/x/tools",
+        "Version": "v0.53.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "google.golang.org/protobuf",
+        "Version": "v1.33.0",
+        "Sum": null,
+        "GoModSum": null
+      },
+      {
+        "Path": "gopkg.in/check.v1",
+        "Version": "v0.0.0-20161208181325-20d25e280405",
+        "Sum": "h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=",
+        "GoModSum": "h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0="
+      },
+      {
+        "Path": "gopkg.in/yaml.v2",
+        "Version": "v2.2.2",
+        "Sum": null,
+        "GoModSum": "h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI="
+      },
+      {
+        "Path": "gopkg.in/yaml.v3",
+        "Version": "v3.0.1",
+        "Sum": "h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=",
+        "GoModSum": "h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM="
+      }
+    ],
+    "version": "3.8.1",
+    "description": "git-lfs/3.8.1 (Melten; darwin arm64; go 1.27.5; git patched.6d8ab521dbdf)",
+    "compiler": "go1.27.5",
+    "binary": "/opt/homebrew/Cellar/git-lfs/3.8.1/bin/git-lfs",
+    "binary_sha256": "7d14a6bbaa72875dae04b204193e4ecbf6961571a26a8bae34251c680befa099",
+    "upstream_tests": "passed",
+    "signature": "ad-hoc"
+  },
+  "runner_image_android_policy": {
+    "version": "24.0",
+    "url": "https://dl.google.com/android/repository/commandlinetools-mac_x86_64-17093898_latest.zip",
+    "checksum_algorithm": "sha1",
+    "checksum": "cb496b3939f2e07eb999cf766d5201641c485d2f",
+    "source": "https://dl.google.com/android/repository/repository2-1.xml"
+  }
+}
