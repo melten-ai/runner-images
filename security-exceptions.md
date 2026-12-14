@@ -1,6 +1,6 @@
 # Accepted legacy-runtime security exceptions
 
-These are owner-accepted risks, not fixes or claims that the findings are inapplicable. Packages stay in the native and SPDX SBOMs. Grype records the finding and reason in `ignoredMatches`; all other High/Critical findings continue to block publication. A newer copy elsewhere on disk does not repair the retained copy.
+These are owner-accepted risks, not fixes or claims that the findings are inapplicable. Packages stay in the native and SPDX SBOMs. Grype records the finding and reason in `ignoredMatches`; all other High/Critical findings stay in `matches`. Since 2026-12-14 Tart releases record findings without failing on them ([Vulnerability gate exception](README.md#vulnerability-gate-exception)); in this file, "blocking" means a finding stays reported in the release vulnerability report. A newer copy elsewhere on disk does not repair the retained copy.
 
 When multiple versions coexist, record the exact old version, installed consumer, reason for retaining it and residual risk before adding a scoped exception. Do not exclude every older version automatically. Remove superseded copies only when their consumers and the image contract permit removal. Reassess these exceptions when the supplier or installed version changes.
 

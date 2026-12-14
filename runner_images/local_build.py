@@ -308,14 +308,14 @@ def perform(root: Path, profile: str) -> None:
         )
     if not (bundle / "publication.json").exists():
         invoke(["git", "checkout", "-B", "main", source], root, env)
+        # Findings are release evidence, not a publication gate (README
+        # "Vulnerability gate exception"); scanner failures still stop here.
         invoke(
             [
                 "grype",
                 f"sbom:{bundle / 'sbom.syft.json'}",
                 "--config",
                 "macos/grype.json",
-                "--fail-on",
-                "high",
                 "--output",
                 "json",
                 "--file",

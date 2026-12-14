@@ -53,7 +53,10 @@ See [README.md](README.md).
 - **[Temp Runner #23 bypass](README.md#automatic-gcp-and-azure-images):** Cloud
   release logs High/Critical without blocking during Ubuntu kernel/toolchain
   review; not a risk acceptance, re-enable before security-qualification gate.
-  Tart and security checks stay blocking.
+  Security regression checks stay blocking.
+- **[Tart vulnerability gate exception](README.md#vulnerability-gate-exception):**
+  Tart releases record Grype findings without `--fail-on` (owner decision
+  2026-12-14); keep the scan and `vulnerabilities.json` asset.
 - **[Android Bouncy Castle](macos/android-bc-security.md):** Keep official JAR
   checksums, classpath integrity, rollback, qualification-bound receipts;
   component validation ≠ factory image qualification.
