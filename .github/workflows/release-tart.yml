@@ -7,6 +7,10 @@ on:
         description: Git-recorded qualification path submitted by the local build command
         type: string
         required: true
+      tag:
+        description: Release tag the local build command created at the qualified source commit
+        type: string
+        required: true
 permissions:
   contents: read
 concurrency:
@@ -35,9 +39,10 @@ jobs:
         id: evidence
         env:
           QUALIFICATION: ${{ inputs.qualification }}
+          TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ github.token }}
           TART_REGISTRY_USERNAME: ${{ github.actor }}
-        run: python3 scripts/release-tart.py prepare "$QUALIFICATION"
+        run: python3 scripts/release-tart.py prepare "$QUALIFICATION" "$TAG"
       - name: Install verified scanner and block high or critical findings
         env:
           BUNDLE: ${{ steps.evidence.outputs.bundle }}
@@ -57,7 +62,7 @@ jobs:
         with:
           subject-name: ${{ steps.evidence.outputs.subject }}
           subject-digest: ${{ steps.evidence.outputs.digest }}
-          sbom-path: ${{ steps.evidence.outputs.bundle }}/sbom.spdx.json
+          sbom-path: artifacts/release/sbom.attestation.spdx.json
       - name: Publish release and record completion
         env:
           GH_TOKEN: ${{ github.token }}
