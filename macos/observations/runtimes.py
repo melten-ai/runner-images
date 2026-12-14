@@ -23,17 +23,30 @@ def observe():
         binary = shutil.which(name)
         if not binary:
             continue
-        output = subprocess.run(
+        result = subprocess.run(
             [binary, flag],
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
             env={**os.environ, "GOTOOLCHAIN": "local", "LC_ALL": "C"},
-            check=True,
+            check=False,
             timeout=30,
-        ).stdout
-        match = re.search(pattern, output, re.M)
+        )
+        # macOS ships a java launcher even when no JVM has been installed.
+        # Keep the missing runtime visible without losing the other versions.
+        if (
+            name == "java"
+            and result.returncode
+            and (
+                "Unable to locate a Java Runtime" in result.stdout
+                or "No Java runtime present" in result.stdout
+            )
+        ):
+            versions["cmd java"] = "unavailable"
+            continue
+        result.check_returncode()
+        match = re.search(pattern, result.stdout, re.M)
         if not match or not re.fullmatch(r"\d[\w.+-]*", match[1]):
             raise ValueError(f"Cannot identify {name} version")
         versions[f"cmd {name}"] = match[1]
