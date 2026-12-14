@@ -34,7 +34,14 @@ def input_id(root: Path, profile: str) -> str:
         )
     result = hashlib.sha256(profile.encode())
     for name in sorted(set(names)):
-        result.update(name.encode() + b"\0" + (root / name).read_bytes() + b"\0")
+        content = (root / name).read_bytes()
+        if name == "snapshots/github-hosted/macos-26.json":
+            # A new hosted build number alone does not change job capabilities.
+            # Keep exact provenance in the signed qualification bundle.
+            snapshot = json.loads(content)
+            snapshot.pop("image_version", None)
+            content = json.dumps(snapshot, sort_keys=True).encode()
+        result.update(name.encode() + b"\0" + content + b"\0")
     return result.hexdigest()
 
 
