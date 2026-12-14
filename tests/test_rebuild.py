@@ -22,6 +22,9 @@ def root(tmp_path):
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("synthetic recipe")
+    (tmp_path / "snapshots/github-hosted/macos-26.json").write_text(
+        '{"records":["cmd bash"],"image_version":"one"}'
+    )
     return tmp_path
 
 
@@ -96,11 +99,37 @@ def test_issue_lifecycle_dedup_upload_close_and_new_recipe_reopen(root, api):
     assert len(state) == 3  # reuse, never create another reminder
 
 
+def test_same_major_runtime_drift_without_metadata_churn(root, api):
+    state, writes = api
+    path = root / "snapshots/github-hosted/macos-26.json"
+    snapshot = json.loads(path.read_text())
+    snapshot["observations"] = {"runtimes": {"cmd go": "1.26.1"}}
+    path.write_text(json.dumps(snapshot))
+    publication(root, "xcode")
+    publication(root, "xcode-android")
+    snapshot["image_version"] = "two"
+    path.write_text(json.dumps(snapshot, indent=2))
+    rebuild.reconcile(root)
+    assert writes == []
+    snapshot["observations"]["runtimes"]["cmd go"] = "1.26.2"
+    path.write_text(json.dumps(snapshot))
+    rebuild.reconcile(root)
+    assert len(state) == 3
+    writes.clear()
+    rebuild.reconcile(root)
+    assert not writes
+    publication(root, "xcode")
+    rebuild.reconcile(root)
+    assert state[1]["state"] == "closed"
+
+
 def test_old_build_cannot_close_new_request_and_failed_upload_stays_open(root, api):
     state, _ = api
     old = rebuild.input_id(root, "xcode")
     rebuild.reconcile(root)
-    (root / "snapshots/github-hosted/macos-26.json").write_text("new reference")
+    (root / "snapshots/github-hosted/macos-26.json").write_text(
+        '{"records":["cmd bash","cmd go"]}'
+    )
     rebuild.reconcile(root)
     publication(root, "xcode", old)
     rebuild.reconcile(root)
