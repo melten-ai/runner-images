@@ -31,3 +31,17 @@ def test_runtime_cli(tmp_path, monkeypatch):
     (tmp_path / "go").write_text("#!/bin/sh\necho 'go version go/private/path'\n")
     with pytest.raises(ValueError, match="go version"):
         runtimes.observe()
+
+
+def test_java_launcher_without_a_runtime(tmp_path, monkeypatch):
+    monkeypatch.setenv("PATH", str(tmp_path))
+    java = tmp_path / "java"
+    java.write_text("#!/bin/sh\necho 'Unable to locate a Java Runtime.' >&2\nexit 1\n")
+    java.chmod(0o755)
+    node = tmp_path / "node"
+    node.write_text("#!/bin/sh\necho v24.0.1\n")
+    node.chmod(0o755)
+    assert runtimes.observe() == {"cmd java": "unavailable", "cmd node": "24.0.1"}
+    java.write_text("#!/bin/sh\necho 'permission denied' >&2\nexit 1\n")
+    with pytest.raises(subprocess.CalledProcessError):
+        runtimes.observe()
