@@ -35,6 +35,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Import qualification evidence from the builder branch
+        env:
+          QUALIFICATION: ${{ inputs.qualification }}
+        run: python3 scripts/release-tart.py import-evidence "$QUALIFICATION"
       - name: Validate source, comparison, SBOM and uploaded image
         id: evidence
         env:
@@ -75,9 +79,14 @@ jobs:
       - name: Record completion on protected main
         env:
           GH_TOKEN: ${{ secrets.RUNNER_IMAGES_WRITE_TOKEN }}
+          QUALIFICATION: ${{ inputs.qualification }}
         run: |
           gh auth setup-git --hostname github.com
           bash scripts/commit-release.sh
+          branch="qualification/${QUALIFICATION#qualifications/tart/}"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git push origin --delete "$branch"
+          fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:

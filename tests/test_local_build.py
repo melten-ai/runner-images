@@ -206,6 +206,13 @@ def test_local_builder_tags_the_qualified_source_before_dispatch(local):
     dispatch = next(c for c in state["calls"] if c[:3] == ["gh", "workflow", "run"])
     assert "tag=tart-xcode@26.12.0" in dispatch
     assert state["calls"].index(created) < state["calls"].index(dispatch)
+    # Protected main is never pushed from the builder; evidence goes to a branch.
+    record = next(
+        c
+        for c in state["calls"]
+        if c[:2] == ["bash", "scripts/commit-qualification.sh"]
+    )
+    assert record[3].startswith("qualification/xcode/") and "main" not in record
 
 
 @pytest.mark.parametrize("same_source", [True, False])

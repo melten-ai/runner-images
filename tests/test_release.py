@@ -177,6 +177,38 @@ def test_failed_publication_keeps_completion_absent_and_replays_same_release(
     assert (root / key / "release.json").exists()
 
 
+def test_evidence_branch_record_is_imported_into_main(uploaded, tmp_path):
+    root, key, _, git = uploaded
+    with pytest.raises(ValueError, match="invalid qualification path"):
+        release.evidence_branch("qualifications/tart/xcode/../escape")
+    branch = release.evidence_branch(key)
+    assert branch == "qualification/" + key.removeprefix("qualifications/tart/")
+    remote = tmp_path / "remote.git"
+    subprocess.run(["git", "init", "--bare", str(remote)], check=True)
+    git("remote", "add", "origin", str(remote))
+    # The builder pushed only its record; main does not have it yet.
+    git("push", "origin", f"HEAD:refs/heads/{branch}")
+    git("reset", "--hard", "HEAD~1")
+    git("push", "origin", "HEAD:refs/heads/main")
+    git("fetch", "origin")
+    assert not (root / key).exists()
+    release.import_evidence(root, key)
+    assert (root / key / "qualification.json").is_file()
+    assert key + "/qualification.json" in git("diff", "--cached", "--name-only")
+    release.import_evidence(root, key)  # already present: no-op
+    # A branch that changes anything else is refused.
+    git("reset", "--hard", "HEAD")
+    git("clean", "-fdq", "qualifications")
+    git("checkout", "-b", "tampered", f"origin/{branch}")
+    (root / "smuggled.txt").write_text("tampered")
+    git("add", "smuggled.txt")
+    git("commit", "-m", "tamper")
+    git("push", "-f", "origin", f"HEAD:refs/heads/{branch}")
+    git("checkout", "-")
+    with pytest.raises(ValueError, match="only its qualification record"):
+        release.import_evidence(root, key)
+
+
 def test_missing_attestations_cannot_publish(uploaded, monkeypatch):
     root, key, _, _ = uploaded
     release.prepare(root, key, TAG)
