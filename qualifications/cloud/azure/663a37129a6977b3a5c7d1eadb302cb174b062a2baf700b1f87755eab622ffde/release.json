@@ -1,0 +1,8 @@
+{
+  "status": "released",
+  "input_id": "663a37129a6977b3a5c7d1eadb302cb174b062a2baf700b1f87755eab622ffde",
+  "image_id": "/subscriptions/a7cdb107-2be2-4b5b-9ce4-25cd29174788/resourceGroups/github-runners-images/providers/Microsoft.Compute/galleries/github_runner_images/images/runner-images-ubuntu-2404/versions/26.12.11",
+  "source_commit": "41c2054153b6177d384930ec911259a9679056d7",
+  "url": "https://github.com/melten-ai/runner-images/releases/tag/cloud-azure%4026.12.11",
+  "qualification_level": "provisioning-smoke"
+}
