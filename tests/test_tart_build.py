@@ -188,7 +188,7 @@ if command=="exec":
     if "Missing hosted tool cache entry" in body:
         print("synthetic native checks passed")
         if os.environ.get("TEST_FAIL_STAGE")=="verify": sys.exit(6)
-    if "json.dumps(collect()" in body:
+    if "json.dumps(measure(" in body:
         print(json.dumps({"schema_version":1,"os":"darwin","arch":"arm64",
             "image_os":"macos26","image_version":"example-build",
             "records":["cmd bash"]}))

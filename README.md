@@ -8,6 +8,9 @@ GitHub Actions runner images for Melten.
 - Tool-cache families with a setup-action `.complete` marker.
 - Image environment variable names, excluding runner/job/session metadata. Environment values, home directories, hostnames and full executable paths are not recorded.
 - OS, architecture and optional `ImageOS`/`ImageVersion` provenance. Only equal OS/architecture pairs can be compared.
+- On macOS the CLI also runs each reviewed Python probe in `macos/observations/` on the actual job account. Each emits one JSON object of string measurements. The optional schema-v1 `observations` field groups those objects by filename. Older references still compare by name. A reference group with no candidate measurement fails collection or comparison.
+- Differences under `changed` list hosted and candidate values in that order. Version drift is evidence for recipe review. Directory and account mismatches block qualification, with the recorded hosted-to-guest account and home substitution. The build UUID and profile in `~/.runner-image/` identify a build across VM clones.
+- Rebuild reminders ignore a hosted build number change alone. Recipe changes and measured tool, account or access changes still invalidate the corresponding release. Exact reference bytes remain bound to qualification.
 
 Comparison fails for unexpected missing capabilities and stale allowlist entries. Extra capabilities are reported without failing. An executable name proves discoverability; product tests and version checks still belong to the image consumer.
 

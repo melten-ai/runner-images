@@ -213,6 +213,13 @@ tart exec "$temporary" /bin/bash -c '
   printf "ImageOS=macos%s\nImageVersion=%s\nRUNNER_TOOL_CACHE=%s/hostedtoolcache\nAGENT_TOOLSDIRECTORY=%s/hostedtoolcache\nCARGO_HOME=%s/.cargo\nRUSTUP_HOME=%s/.rustup\n" \
     "$(sw_vers -productVersion | cut -d. -f1)" "$(date -u +%Y%m%d.%H%M)" "$HOME" "$HOME" "$HOME" "$HOME" >>"$1/.env"
 ' -- "$runner_dir"
+# A build UUID survives cloning. Never use a VM boot UUID as image identity.
+# shellcheck disable=SC2016
+tart exec "$temporary" /bin/bash -c '
+  set -eu
+  uuidgen >"$HOME/.runner-image/build-id"
+  printf "%s\n" "$1" >"$HOME/.runner-image/profile"
+' -- "$profile"
 guest_job() {
 	# shellcheck disable=SC2016 # The quoted variables are evaluated inside the guest.
 	tart exec -i "$temporary" /bin/bash -c '
@@ -244,10 +251,17 @@ guest_job /bin/cat /private/tmp/runner-image-sbom/sbom.syft.json </dev/null >"$b
 guest_job /bin/cat /private/tmp/runner-image-sbom/sbom.spdx.json </dev/null >"$bundle/sbom.spdx.json"
 guest_job /bin/rm /private/tmp/runner-image-sbom/sbom.syft.json /private/tmp/runner-image-sbom/sbom.spdx.json </dev/null
 
-{
-	cat "$root/runner_images/inventory.py"
-	printf '\nimport json\nprint(json.dumps(collect(), indent=2))\n'
-} | guest_job python3 - >"$bundle/inventory.json"
+# The listener creates these job directories at runtime. Exercise their parent
+# as the guest account in a disposable workspace before sealing the image.
+# shellcheck disable=SC2016 # Resolve the runner path in the guest.
+python3 "$root/scripts/inventory.py" --guest-source | guest_job /bin/bash -c '
+  set -eu
+  work=$(mktemp -d "$1/.inventory.XXXXXXXX")
+  trap '\''rm -rf "$work"'\'' EXIT
+  export RUNNER_TEMP="$work/temp" GITHUB_WORKSPACE="$work/workspace"
+  mkdir "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+  python3 -
+' -- "$runner_dir" >"$bundle/inventory.json"
 # Preserve the exact upstream toolset used by this build with the comparison inputs.
 # shellcheck disable=SC2016 # HOME is evaluated inside the guest.
 guest_job /bin/bash -c 'cat "$HOME/.runner-image/github-macos-toolset.json"' </dev/null >"$bundle/toolset.json"
