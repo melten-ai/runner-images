@@ -14,12 +14,15 @@ fi
 git -c user.name='github-actions[bot]' \
 	-c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
 	commit -m 'chore: record qualified Tart image'
-# Rebase only this generated record over concurrent main changes; abort on conflict.
-git fetch origin "$branch"
-if ! git -c user.name='github-actions[bot]' \
-	-c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-	rebase "origin/$branch"; then
-	git rebase --abort
-	exit 1
+# Rebase only this generated record over concurrent changes; abort on conflict.
+# A new evidence branch has nothing to rebase onto.
+if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+	git fetch origin "$branch"
+	if ! git -c user.name='github-actions[bot]' \
+		-c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+		rebase "origin/$branch"; then
+		git rebase --abort
+		exit 1
+	fi
 fi
-git push origin "HEAD:$branch"
+git push origin "HEAD:refs/heads/$branch"

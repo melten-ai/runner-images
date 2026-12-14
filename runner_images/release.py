@@ -54,6 +54,37 @@ def qualification_path(root: Path, key: str) -> Path:
     return path
 
 
+def evidence_branch(key: str) -> str:
+    if not re.fullmatch(r"qualifications/tart/(xcode|xcode-android)/[a-f0-9]{64}", key):
+        raise ValueError("invalid qualification path")
+    return "qualification/" + key.removeprefix("qualifications/tart/")
+
+
+def import_evidence(root: Path, key: str) -> None:
+    """Bring a builder-pushed qualification record into the main checkout.
+
+    Protected main accepts only this workflow's write token, so the local
+    builder pushes its record to an evidence branch. Only that one directory is
+    taken, and only when the branch adds nothing else.
+    """
+    branch = evidence_branch(key)
+    if (root / key).exists():
+        return
+    subprocess.run(
+        ["git", "fetch", "origin", f"refs/heads/{branch}"], cwd=root, check=True
+    )
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "origin/main...FETCH_HEAD"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.split()
+    if not changed or any(not path.startswith(key + "/") for path in changed):
+        raise ValueError("evidence branch must add only its qualification record")
+    subprocess.run(["git", "checkout", "FETCH_HEAD", "--", key], cwd=root, check=True)
+
+
 def prepare(root: Path, key: str, tag: str) -> dict[str, str]:
     original = qualification_path(root, key)
     receipt = read_object(original / "qualification.json")

@@ -221,6 +221,14 @@ def test_git_recording_and_rerun_preserve_remote_history(example, tmp_path):
     subprocess.run(command, cwd=repo, capture_output=True, text=True, check=True)
     assert git("rev-parse", "HEAD") == first
     assert git("ls-remote", "origin", "refs/heads/main").split()[0] == first
+    # The local builder records on a new evidence branch, never on main.
+    git("checkout", "-B", "qualification/xcode/example", revision)
+    evidence = ["bash", "scripts/commit-qualification.sh", str(bundle)]
+    evidence.append("qualification/xcode/example")
+    subprocess.run(evidence, cwd=repo, capture_output=True, text=True, check=True)
+    pushed = git("ls-remote", "origin", "refs/heads/qualification/xcode/example")
+    assert pushed.split()[0] == git("rev-parse", "HEAD")
+    assert git("ls-remote", "origin", "refs/heads/main").split()[0] == first
 
 
 def test_native_check_evidence_is_required(example):

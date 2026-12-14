@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 from runner_images.qualification import digest, read_object
 from runner_images.rebuild import input_id
-from runner_images.release import oneup_command, release_tag
+from runner_images.release import evidence_branch, oneup_command, release_tag
 
 
 def invoke(
@@ -335,7 +335,10 @@ def perform(root: Path, profile: str) -> None:
             recovery = root / "artifacts/recovery" / uuid.uuid4().hex
             recovery.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(pending), recovery)
-        invoke(["git", "checkout", "-B", "main", source], root, env)
+        # Protected main accepts only the release workflow's token; the
+        # workflow imports this evidence branch and records it on main.
+        evidence = evidence_branch(qualification)
+        invoke(["git", "checkout", "-B", evidence, source], root, env)
         # Use the existing gh session for Git too; never change global config.
         invoke(
             [
@@ -357,7 +360,7 @@ def perform(root: Path, profile: str) -> None:
                 "bash",
                 "scripts/commit-qualification.sh",
                 str(bundle),
-                "main",
+                evidence,
                 "--require-publication",
             ],
             root,
