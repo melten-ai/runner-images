@@ -1,0 +1,8 @@
+{
+  "status": "released",
+  "input_id": "dff2f038e5c98d8aa98ae1f5ca6f20fd6a6adb22481d1166333808e0dba102e0",
+  "reference": "ghcr.io/melten-ai/runner-images/macos-26-xcode@sha256:fb99ae97e4a678310fcd4da05e45b3c290f8877f00d0d6b890deceda565a829d",
+  "tag": "tart-xcode@26.12.1",
+  "url": "https://github.com/melten-ai/runner-images/releases/tag/tart-xcode%4026.12.1",
+  "qualification_sha256": "b334274005a909a33f5ee71cea38733c4886c240ef15d0a93fd87931fcfb655d"
+}
