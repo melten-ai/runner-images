@@ -1,0 +1,115 @@
+ProductName:		macOS
+ProductVersion:		26.7.4
+BuildVersion:		25G429
+/usr/bin/git
+/opt/homebrew/opt/gh/bin/gh
+/opt/homebrew/bin/jq
+/usr/bin/curl
+/opt/homebrew/bin/wget
+/opt/homebrew/opt/python@3.15/libexec/bin/python
+/opt/homebrew/opt/python@3.15/bin/python3
+/opt/homebrew/opt/python@3.15/libexec/bin/pip
+/opt/homebrew/bin/pipx
+/Users/admin/.local/bin/2to3
+/opt/homebrew/opt/node@24/bin/node
+/opt/homebrew/opt/node@24/bin/npm
+/opt/homebrew/opt/ruby@3.4/bin/ruby
+/opt/homebrew/opt/ruby@3.4/bin/gem
+/opt/homebrew/opt/ruby@3.4/bin/bundle
+/opt/homebrew/lib/ruby/gems/3.4.0/bin/fastlane
+/opt/homebrew/lib/ruby/gems/3.4.0/bin/pod
+/Users/admin/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/arm64/Contents/Home/bin/java
+/Users/admin/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0.LTS/arm64/Contents/Home/bin/javac
+/Users/admin/hostedtoolcache/go/1.27.5/arm64/bin/go
+/opt/homebrew/opt/rustup/bin/rustup
+/opt/homebrew/opt/rustup/bin/rustc
+/opt/homebrew/opt/rustup/bin/cargo
+/opt/homebrew/opt/rustup/bin/rustfmt
+/opt/homebrew/opt/rustup/bin/cargo-clippy
+/opt/homebrew/opt/cmake/bin/cmake
+/opt/homebrew/opt/ninja/bin/ninja
+/usr/bin/clang
+/usr/bin/clang++
+/usr/bin/swift
+/usr/bin/swiftc
+/usr/bin/xcodebuild
+/usr/bin/codesign
+/usr/bin/security
+/usr/bin/tar
+/usr/bin/gzip
+/usr/bin/unzip
+/opt/homebrew/opt/perl/bin/shasum
+Python 3.15.3
+/Users/admin/.local/bin/2to3:3: DeprecationWarning: lib2to3 package is deprecated and may not be able to parse Python 3.10+
+  from lib2to3.main import main
+RefactoringTool: Skipping optional fixer: buffer
+RefactoringTool: Skipping optional fixer: idioms
+RefactoringTool: Skipping optional fixer: set_literal
+RefactoringTool: Skipping optional fixer: ws_comma
+RefactoringTool: Refactored /tmp/runner-image-conversion.Wt8JvF/legacy.py
+RefactoringTool: Files that were modified:
+RefactoringTool: /tmp/runner-image-conversion.Wt8JvF/legacy.py
+v24.24.0
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [arm64-darwin25]
+go version go1.27.5 darwin/arm64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+clippy 0.1.100 (20ddd01716 2026-11-25)
+Xcode 27.2
+Build version 27B52
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+cached: Python 3.11.* arm64
+cached: Python 3.12.* arm64
+cached: Python 3.13.* arm64
+cached: Python 3.14.* arm64
+cached: Python 3.15.* arm64
+cached: node 22.* arm64
+cached: node 24.* arm64
+cached: go 1.26.12 arm64
+cached: go 1.27.5 arm64
+openjdk version "11.0.33.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-11.0.33.1+1 (build 11.0.33.1+1)
+OpenJDK 64-Bit Server VM Temurin-11.0.33.1+1 (build 11.0.33.1+1, mixed mode)
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+-- The C compiler identification is AppleClang 21.0.0.21000401
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/runner-image-conversion.Wt8JvF/cmake-build
+[1/2] Building C object CMakeFiles/runner-smoke.dir/hello.c.o
+[2/2] Linking C executable runner-smoke
+Hello, world!
+{"apple_python_dispositions": "verified", "bz2_module": "/Applications/Xcode_27.2.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_bz2.cpython-39-darwin.so", "bzip2_roundtrip": "passed", "bzip2_version": "1.0.8", "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3", "linked_libraries": ["/usr/lib/libbz2.1.0.dylib", "/usr/lib/libSystem.B.dylib", "/usr/lib/libbz2.1.0.dylib", "/usr/lib/libSystem.B.dylib"], "python": "3.9.6", "tarfile_extraction_filters": false}
+{"apple_python_dispositions": "verified", "bz2_module": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/_bz2.cpython-39-darwin.so", "bzip2_roundtrip": "passed", "bzip2_version": "1.0.8", "executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3", "linked_libraries": ["/usr/lib/libbz2.1.0.dylib", "/usr/lib/libSystem.B.dylib"], "python": "3.9.6", "tarfile_extraction_filters": false}
+{"apple_curl_dispositions": "verified", "architecture": "arm64", "executable_libraries": ["/usr/lib/libcurl.4.dylib", "/usr/lib/libz.1.dylib", "/usr/lib/libSystem.B.dylib"], "protocols": ["dict", "file", "ftp", "ftps", "gopher", "gophers", "http", "https", "imap", "imaps", "ldap", "ldaps", "mqtt", "pop3", "pop3s", "rtsp", "smb", "smbs", "smtp", "smtps", "telnet", "tftp"], "tls_backends": ["secure-transport", "openssl"], "version": "8.7.1", "zlib_version": "1.2.12"}
+{"apple_curl_dispositions": "verified", "architecture": "x86_64", "executable_libraries": ["/usr/lib/libcurl.4.dylib", "/usr/lib/libz.1.dylib", "/usr/lib/libSystem.B.dylib"], "protocols": ["dict", "file", "ftp", "ftps", "gopher", "gophers", "http", "https", "imap", "imaps", "ldap", "ldaps", "mqtt", "pop3", "pop3s", "rtsp", "smb", "smbs", "smtp", "smtps", "telnet", "tftp"], "tls_backends": ["secure-transport", "openssl"], "version": "8.7.1", "zlib_version": "1.2.12"}
+native_build_smoke=passed
+No broken requirements found.
+{"aws_version": "2.44.0", "package_sha256": {"__init__.py": "24ca35b60d67215d40789daf10d0bf4f17e5d1ee61e86ce5f43195935ad645ba", "_base_connection.py": "4f57301f7461cecac187a073dc03865436e846c13bbde8a3a993d75d04d1d918", "_collections.py": "52f57b52ab464d229dbf0f0dfcbc56b848a464b9b9801d7315f4d9607f4a8409", "_request_methods.py": "802785f3948efd45385a83f0607228cffb70f9e33f1153a42c5a7c385b02ec30", "_version.py": "cb3f1a8fec272e759725067db8800f78622fc7a95568771d31d75358ec9e5c03", "connection.py": "1137a6ddacd7bc5627b6dd1fa2d98dc060284c908cce0e68e27303049145e00f", "connectionpool.py": "f9f798e58758887e008adc38869763d621271f25acc96473fd9ae5f16d021165", "contrib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "contrib/emscripten/__init__.py": "c325ef7bcae6a97eecd8aa91401c43e56978f23cd63e7e7ed6efd7a100442d57", "contrib/emscripten/connection.py": "822125b01a14b0a55445b6736fc182ac99aa5b6dd79ef8f668dc90545e36b258", "contrib/emscripten/fetch.py": "e7171dfbebe217165dda7072d1a2bbdddb49f53b21d7261953f4945f09f089b9", "contrib/emscripten/request.py": "98bdbcb33cb52af137349856a2be633666aba7c830a650d4fbb8301996398344", "contrib/emscripten/response.py": "ee854f10d6191eecc4191b46e341e89e91f9b402181ec19c1cf6c9b7667453e6", "contrib/pyopenssl.py": "ef067c06793904fdf9adef4d4c62ee0b9cba856862c94601c5e996e1e449e12b", "contrib/socks.py": "781d9e59fbbc5b3d5f9feaafaffa84fdd64071e724d8d72fed7435e4396f55b5", "exceptions.py": "79e43bee726317dedb3fa4af08ae209b1e81a5064a53cca3bccf80203c19757f", "fields.py": "1427fb5142d291fd7472e4d15164d0112cf1825d564fc7b6682cb791fc998a7b", "filepost.py": "53c78d67e9a928a1e1ae56c7104893c7180ad7a21e8e111aeeecf8db2a80fdd2", "http2/__init__.py": "c73ac0487ed1e4035190f24ea2de651a70133aadca2aec97cc8e36adc9f09aab", "http2/connection.py": "6c7307e9f36f6adc173eb2aaadc9fbe32037a5459ca8f0e9a672b52dc2826cff", "http2/probe.py": "9e7024a9b8406a43a217be6bcfb5b4b9d677f047a1fee0fc7e357be0def71442", "poolmanager.py": "5fd587ec85eb6fa1e49c2eab36951748866cea20a3e64ef609845229ed712958", "response.py": "f2d828f0f4364a739db23d76f9b1c66fe3de4a9807c5efa0ce515dd93d34b4fd", "util/__init__.py": "faa792d1071e8af6b3bc110a0cd142008fba00271d0ce1384ccbe8ed22cd9404", "util/connection.py": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74", "util/proxy.py": "b1e3fcf90e41e9b07474cb703e3f98719650df4bc7b8ba91bbeb48d096767f3b", "util/request.py": "8ada670bcba0ec3e2755f0e6194091325824011510d77aff5ccc529f34f09a91", "util/response.py": "bd013adfdba81218f5be98c4771bb994d22124249466477ba6a965508d0164e0", "util/retry.py": "58e7081d56b129ff9d55bf3d9546e9bdca5e33bacd605fefb0ab0238ac35d19f", "util/ssl_.py": "63d44d9160887a10f1211bf21671d48e23253e8966dfaf0660cc9ad9874339a8", "util/ssl_match_hostname.py": "0e2ec353bce892896d6a94ff1744a3db57df631c1a4bf704e5aa4eb70b9e7b20", "util/ssltransport.py": "133e0ef2947fbd3f1d6a7fc5bea0584ba7600df05710c7d57ebcdc754a167e2e", "util/timeout.py": "e1e4f5155799654ee1ee6603d49ab639735ee1fc5e91d36f868594919bac4690", "util/url.py": "59187e4cc617a2c9a0a7c9bc953e07e6ca681f0e7252395c3027d4e77024a00b", "util/util.py": "8f795b64ad633f28b00f7e13f08809cdd5846554fee04fb4bd82098bd52378d0", "util/wait.py": "fe987c22b511deca8faa2d0ea29420254947e30ce419e3390a2c80ed7186b662"}, "source_inputs": {"modules": {"connection.py": "1137a6ddacd7bc5627b6dd1fa2d98dc060284c908cce0e68e27303049145e00f", "connectionpool.py": "f9f798e58758887e008adc38869763d621271f25acc96473fd9ae5f16d021165", "poolmanager.py": "5fd587ec85eb6fa1e49c2eab36951748866cea20a3e64ef609845229ed712958", "response.py": "f2d828f0f4364a739db23d76f9b1c66fe3de4a9807c5efa0ce515dd93d34b4fd", "util/ssl_.py": "63d44d9160887a10f1211bf21671d48e23253e8966dfaf0660cc9ad9874339a8"}, "patches": [{"commit": "2bdcc44d1e163fb5cc48a8662425e35e15adfe6a", "patch_sha256": "e14222b8d838858cb75a339a59cca85ddb1e25d519dc66b91b13496215521938"}, {"commit": "5ec0de499b9166ca71c65ab04f2a7e4eb0d66fcc", "patch_sha256": "c108a480f2dfd01b42ceb204da101ff9f22cf3eb563a60f2f5b1a2f5dab8491c"}, {"commit": "ae1f7da020e9626783c6b9920719f057ce1d0435", "patch_sha256": "df4c60ce67cd6d375467f70cd3a42a4b2e695f24c0cb89fe77e466a0aad4a090"}, {"commit": "cd770b059b543be29298ea5c52afb0b1b090f5ed", "patch_sha256": "fc64a3d5318515b1b7b4210da69b6e54fd4a7b985ea4496638f0b666d83fd2cd"}, {"commit": "b6447295fff7b38fdffc67e0df9712d60cef3cc3", "patch_sha256": "8c6b6e355b50d5dcae2e869724dc382083d903b9ff65c85f64ff58d4f56990b4"}, {"commit": "07408cec79d1856d81bb42c74a904a24fdb9e465", "patch_sha256": "65ced8ded0dc423b7b34442b94f6371e98228ad66a6f1d52cf080dfe5aa6bd42"}, {"commit": "627636551e0e0159996b0f28dd21a60372cc5b10", "patch_sha256": "6e5f13b1b60313fbd8a70d0aab58f7c6a413f641ad6fa2e5a3539e3de68bbe27"}], "source": {"sha256": "1b62b6884944a57dbe321509ab94fd4d3b307075e0c2eae991ac71ee15ad38ed", "url": "https://files.pythonhosted.org/packages/c7/24/5f1b3bdffd70275f6661c76461e25f024d5a38a46f04aaca912426a2b1d3/urllib3-2.6.3.tar.gz"}}, "status": "backported", "urllib3_version": "2.6.3+melten.9ff67c841cad", "wheel_sha256": "5b4e6dcd38b6192977e819c65ac28a1822655bd29db27ac92188be361e29e2e3"}
+{"android_bc_dependencies": {"checks": {"apkanalyzer": "fixture entries verified", "crypto": "PKCS12 and CMS roundtrip and tamper rejection passed"}, "files": {"lib/apkanalyzer-classpath.jar": "8942d30d7ab64a6174ebaff6cf7bbbcb2265dfb2dde65a14de703121f6ced7fd", "lib/external/org/bouncycastle/bcpkix-jdk18on/1.87/bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1", "lib/external/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa", "lib/external/org/bouncycastle/bcutil-jdk18on/1.87/bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0", "lib/lint-classpath.jar": "caa5c3a97b3ebdf501bce705c585d2015849463684e2bb5940eae3a14be0b0f2", "lib/resourceshrinker-classpath.jar": "b42259b653a75cf7b210598ca7d9d0ee32208c88f96919d3bf833b4224762f3e"}, "inputs": {"bcpkix-jdk18on": {"sha256": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1", "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.87/bcpkix-jdk18on-1.87.jar", "version": "1.87"}, "bcprov-jdk18on": {"sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa", "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar", "version": "1.87"}, "bcutil-jdk18on": {"sha256": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0", "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.87/bcutil-jdk18on-1.87.jar", "version": "1.87"}}, "schema": 1}, "android_bc_receipt_sha256": "3f175f920c1f3091ae13eee328b466e6c4d6b45951f8b5e3d5419d2760e22102"}
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as /Users/admin/android-sdk/platform-tools/adb
+Running on Darwin 25.6.0 (arm64)
+WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+
+Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+
+1.1.17205650 (Android CLI)

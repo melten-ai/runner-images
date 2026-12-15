@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "build": {
+    "image": "macos-26-xcode-android-local-1bb35f4684fb477ea89925a72f1a10e5",
+    "profile": "xcode-android",
+    "base": "ghcr.io/cirruslabs/macos-tahoe-xcode:latest",
+    "source_commit": "585b00ab15dffd729da3bbf65c5eb29db5e18332",
+    "reference_commit": "585b00ab15dffd729da3bbf65c5eb29db5e18332",
+    "runner_version": "2.339.0",
+    "runner_dir": "/Users/admin/actions-runner",
+    "run_url": ""
+  },
+  "base_files": {
+    "config.json": "3558d9cee3e082976969134d9802f15c4af73ce236f24eb062bbf1fe67d343d9",
+    "disk.img": "b5f3be5ecb83e8ee30c8ac5b0fb0118a8d85754f7bd2ef5407a9af556e11bda5",
+    "nvram.bin": "584090d67cdb4ee19c687b3f0d2847555513cbf47276108aa496befb1967d5eb"
+  },
+  "image_files": {
+    "config.json": "4a0fc3749aa5a69976eed3ea537f416924bfdc2c59e0cc2bb56339c3635b22bf",
+    "disk.img": "b7c0b1de7b8c9774d648ea02145126c3947c03445eeabefea0cf9cec0ff9213b",
+    "nvram.bin": "860b6d32909239645b71740eb9edbf65502ce732be1eb1919e66879873d9f2a0"
+  },
+  "clone_config_sha256": "525e91b683663c8ebe8610de7c846ee81b1bbdf188f1f7e445bd9f8995c23376",
+  "inventory_sha256": "3fdec0d0ae2877e9e50aecc92cf2f81082c07c3e29c5276c0f1ebb257818d748",
+  "reference_sha256": "aa2d8ea752ab35d7af61842273da47adeaf492eeb54e77187a93b2a6421b09ee",
+  "allowlist_sha256": "c15deb13b29682fb9632d2eb720aea1b630762bcd1b6892c8853adafcb6b1bfb",
+  "toolset_sha256": "fbbebe6ca87dba63cb0031d1a879e24689b307e14fd90ecbf4a8dbbdd3b3ac11",
+  "toolchain_check_sha256": "030ab95b2bd880381303f8bfe3835efc991f7152e7f35ce56eadcd0fbfbf0ee2",
+  "comparison": {
+    "changed": {
+      "account": {
+        "home": [
+          "/Users/runner",
+          "/Users/admin"
+        ],
+        "user": [
+          "runner",
+          "admin"
+        ]
+      },
+      "cache": {
+        "cache Java_Temurin-Hotspot_jdk arm64": [
+          "11.0.33-100000001,17.0.21-100000002,21.0.13-100000002.0,25.0.5-100000002.0",
+          "11.0.33-100000001,17.0.21-100000002,21.0.13-100000002.0.LTS,25.0.5-100000002.0.LTS"
+        ],
+        "cache Python arm64": [
+          "3.11.9,3.12.10,3.13.17,3.14.10,3.15.2",
+          "3.11.18,3.12.16,3.13.18,3.14.11,3.15.3"
+        ],
+        "cache go arm64": [
+          "1.25.14,1.26.11,1.27.4",
+          "1.26.12,1.27.5"
+        ],
+        "cache node arm64": [
+          "22.23.5,24.23.0",
+          "22.24.0,24.24.0"
+        ]
+      },
+      "commands": {
+        "brew aom": [
+          null,
+          "3.15.3"
+        ],
+        "brew applesimutils": [
+          null,
+          "0.9.12"
+        ],
+        "brew aria2": [
+          "1.37.0_3",
+          null
+        ],
+        "brew autoconf": [
+          null,
+          "2.73"
+        ],
+        "brew aws-sam-cli": [
+          "1.174.1",
+          null
+        ],
+        "brew awscli": [
+          null,
+          "2.44.0"
+        ],
+        "brew bicep": [
+          "0.49.2",
+          null
+        ],
+        "brew buildkite-agent@3": [
+          null,
+          "3.138.2"
+        ],
+        "brew carthage": [
+          "0.40.0",
+          null
+        ],
+        "brew cffi": [
+          "2.1.1_1",
+          null
+        ],
+        "brew cmake": [
+          "4.5.1",
+          null
+        ],
+        "brew gcc": [
+          null,
+          "16.2.0"
+        ],
+        "brew gcc@13": [
+          "13.4.0",
+          null
+        ],
+        "brew gcc@14": [
+          "14.4.0",
+          null
+        ],
+        "brew gcc@15": [
+          "15.3.0",
+          null
+        ],
+        "brew geckodriver": [
+          "0.37.1",
+          null
+        ],
+        "brew gh": [
+          "2.106.1",
+          null
+        ],
+        "brew git": [
+          "2.56.1",
+          null
+        ],
+        "brew gnu-tar": [
+          "1.35_1",
+          null
+        ],
+        "brew gnupg": [
+          "2.5.24_1",
+          null
+        ],
+        "brew gradle": [
+          "9.9.3",
+          null
+        ],
+        "brew graphicsmagick": [
+          null,
+          "1.3.50"
+        ],
+        "brew ideviceinstaller": [
+          null,
+          "1.2.0_1"
+        ],
+        "brew imagemagick": [
+          null,
+          "7.1.2-38"
+        ],
+        "brew ios-deploy": [
+          null,
+          "1.12.2"
+        ],
+        "brew jasper": [
+          null,
+          "4.2.9"
+        ],
+        "brew jpeg-xl": [
+          null,
+          "0.13.0"
+        ],
+        "brew kotlin": [
+          "2.5.0",
+          null
+        ],
+        "brew libdeflate": [
+          null,
+          "1.27"
+        ],
+        "brew libgcrypt": [
+          "1.12.4",
+          "1.12.5"
+        ],
+        "brew libheif": [
+          null,
+          "1.23.7_1"
+        ],
+        "brew libimobiledevice": [
+          null,
+          "1.4.0_3"
+        ],
+        "brew libksba": [
+          "1.9.1",
+          "1.9.2"
+        ],
+        "brew libplist": [
+          null,
+          "2.8.1"
+        ],
+        "brew libtool": [
+          null,
+          "2.6.2"
+        ],
+        "brew libusbmuxd": [
+          null,
+          "2.1.1_1"
+        ],
+        "brew libvmaf": [
+          null,
+          "3.2.1"
+        ],
+        "brew libzip": [
+          null,
+          "1.12.1"
+        ],
+        "brew licenseplist": [
+          null,
+          "3.28.3"
+        ],
+        "brew maven": [
+          "3.10.2",
+          null
+        ],
+        "brew mint": [
+          null,
+          "0.18.0"
+        ],
+        "brew mise": [
+          null,
+          "2026.12.8"
+        ],
+        "brew ninja": [
+          "1.13.2",
+          null
+        ],
+        "brew node@24": [
+          "24.23.0_1",
+          "24.24.0"
+        ],
+        "brew openexr": [
+          null,
+          "3.5.5"
+        ],
+        "brew openjph": [
+          null,
+          "0.33.0"
+        ],
+        "brew openssl@4": [
+          "4.1.1",
+          null
+        ],
+        "brew p7zip": [
+          "17.06",
+          null
+        ],
+        "brew packer": [
+          "1.16.3",
+          null
+        ],
+        "brew perl": [
+          "5.44.0",
+          null
+        ],
+        "brew pipx": [
+          "1.19.2",
+          "1.21.3"
+        ],
+        "brew python@3.11": [
+          null,
+          "3.11.18"
+        ],
+        "brew python@3.12": [
+          null,
+          "3.12.16"
+        ],
+        "brew python@3.13": [
+          null,
+          "3.13.18"
+        ],
+        "brew python@3.14": [
+          "3.14.10",
+          "3.14.11"
+        ],
+        "brew python@3.15": [
+          "3.15.2",
+          "3.15.3"
+        ],
+        "brew rbenv": [
+          null,
+          "1.3.2"
+        ],
+        "brew ruby-build": [
+          null,
+          "20261209"
+        ],
+        "brew selenium-server": [
+          "4.54.0",
+          null
+        ],
+        "brew setup-info-generator": [
+          null,
+          "0.1.1"
+        ],
+        "brew swiftformat": [
+          "0.64.8",
+          null
+        ],
+        "brew swiftgen": [
+          null,
+          "6.6.3"
+        ],
+        "brew swiftlint": [
+          null,
+          "0.65.1"
+        ],
+        "brew tart-guest-agent": [
+          null,
+          "0.15.0"
+        ],
+        "brew tcl-tk@8": [
+          null,
+          "8.6.18"
+        ],
+        "brew tuist@4.214.1": [
+          null,
+          "4.214.1"
+        ],
+        "brew unxip": [
+          "3.3",
+          null
+        ],
+        "brew x265": [
+          null,
+          "4.4"
+        ],
+        "brew xcbeautify": [
+          "3.2.1",
+          null
+        ],
+        "brew xcodes": [
+          "2.2.1",
+          null
+        ],
+        "brew yq": [
+          "4.54.3",
+          null
+        ],
+        "cmd gh": [
+          "2.106.1",
+          "2.107.0"
+        ],
+        "cmd git": [
+          "2.56.1",
+          "2.54.0"
+        ],
+        "cmd npm": [
+          "11.21.3",
+          "12.2.3"
+        ],
+        "cmd pip3": [
+          "26.2.2",
+          "26.3"
+        ],
+        "cmd xcodebuild": [
+          "26.6+17F113",
+          "27.2+27B52"
+        ]
+      },
+      "runtimes": {
+        "cmd go": [
+          null,
+          "1.27.5"
+        ],
+        "cmd node": [
+          "24.23.0",
+          "24.24.0"
+        ],
+        "cmd python3": [
+          "3.15.2",
+          "3.15.3"
+        ],
+        "cmd swift": [
+          "6.3.3",
+          "6.4.2"
+        ]
+      }
+    },
+    "compatible": true,
+    "missing": [
+      "cache CodeQL",
+      "cache Ruby",
+      "cmd aarch64-apple-darwin25-c++-13",
+      "cmd aarch64-apple-darwin25-c++-14",
+      "cmd aarch64-apple-darwin25-c++-15",
+      "cmd aarch64-apple-darwin25-g++-13",
+      "cmd aarch64-apple-darwin25-g++-14",
+      "cmd aarch64-apple-darwin25-g++-15",
+      "cmd aarch64-apple-darwin25-gcc-13",
+      "cmd aarch64-apple-darwin25-gcc-14",
+      "cmd aarch64-apple-darwin25-gcc-15",
+      "cmd aarch64-apple-darwin25-gcc-ar-13",
+      "cmd aarch64-apple-darwin25-gcc-ar-14",
+      "cmd aarch64-apple-darwin25-gcc-ar-15",
+      "cmd aarch64-apple-darwin25-gcc-nm-13",
+      "cmd aarch64-apple-darwin25-gcc-nm-14",
+      "cmd aarch64-apple-darwin25-gcc-nm-15",
+      "cmd aarch64-apple-darwin25-gcc-ranlib-13",
+      "cmd aarch64-apple-darwin25-gcc-ranlib-14",
+      "cmd aarch64-apple-darwin25-gcc-ranlib-15",
+      "cmd aarch64-apple-darwin25-gfortran-13",
+      "cmd aarch64-apple-darwin25-gfortran-14",
+      "cmd aarch64-apple-darwin25-gfortran-15",
+      "cmd azcopy",
+      "cmd bicep",
+      "cmd c++-13",
+      "cmd c++-14",
+      "cmd c++-15",
+      "cmd cffi-gen-src",
+      "cmd change_hostname.sh",
+      "cmd chromedriver",
+      "cmd cpp-13",
+      "cmd cpp-14",
+      "cmd cpp-15",
+      "cmd dotnet",
+      "cmd emulator",
+      "cmd emulator-check",
+      "cmd firefox",
+      "cmd g++-13",
+      "cmd g++-14",
+      "cmd g++-15",
+      "cmd gcc-13",
+      "cmd gcc-14",
+      "cmd gcc-15",
+      "cmd gcc-ar-13",
+      "cmd gcc-ar-14",
+      "cmd gcc-ar-15",
+      "cmd gcc-nm-13",
+      "cmd gcc-nm-14",
+      "cmd gcc-nm-15",
+      "cmd gcc-ranlib-13",
+      "cmd gcc-ranlib-14",
+      "cmd gcc-ranlib-15",
+      "cmd gcov-13",
+      "cmd gcov-14",
+      "cmd gcov-15",
+      "cmd gcov-dump-13",
+      "cmd gcov-dump-14",
+      "cmd gcov-dump-15",
+      "cmd gcov-tool-13",
+      "cmd gcov-tool-14",
+      "cmd gcov-tool-15",
+      "cmd geckodriver",
+      "cmd gfortran-13",
+      "cmd gfortran-14",
+      "cmd gfortran-15",
+      "cmd git-cvsserver",
+      "cmd gradle",
+      "cmd lto-dump-13",
+      "cmd lto-dump-14",
+      "cmd lto-dump-15",
+      "cmd mksdcard",
+      "cmd monitor",
+      "cmd msedgedriver",
+      "cmd mvn",
+      "cmd mvnDebug",
+      "cmd mvnyjp",
+      "cmd packer",
+      "cmd powershell",
+      "cmd pwsh",
+      "cmd python3-intel64",
+      "cmd python3.11-intel64",
+      "cmd python3.12-intel64",
+      "cmd python3.13-intel64",
+      "cmd python3.14-intel64",
+      "cmd python3.15-intel64",
+      "cmd python3.15t",
+      "cmd python3.15t-config",
+      "cmd python3.15t-intel64",
+      "cmd python315",
+      "cmd python3t",
+      "cmd python3t-config",
+      "cmd python3t-intel64",
+      "cmd sam",
+      "cmd scalar",
+      "cmd selenium-server",
+      "cmd session-manager-plugin",
+      "cmd update_rubygems",
+      "cmd vcpkg",
+      "cmd wires",
+      "cmd yarn.cmd",
+      "cmd yarn.js",
+      "cmd yarnpkg.cmd",
+      "env ANDROID_NDK",
+      "env ANDROID_NDK_HOME",
+      "env ANDROID_NDK_LATEST_HOME",
+      "env ANDROID_NDK_ROOT",
+      "env BOOTSTRAP_HASKELL_INSTALL_NO_STACK_HOOK",
+      "env BOOTSTRAP_HASKELL_NONINTERACTIVE",
+      "env CHROMEWEBDRIVER",
+      "env DOTNET_MULTILEVEL_LOOKUP",
+      "env DOTNET_NOLOGO",
+      "env DOTNET_SKIP_FIRST_TIME_EXPERIENCE",
+      "env EDGEWEBDRIVER",
+      "env ENABLE_RUNNER_TRACING",
+      "env GECKOWEBDRIVER",
+      "env GOROOT_1_25_ARM64",
+      "env HOMEBREW_CASK_OPTS",
+      "env INFOPATH",
+      "env NUNIT3_PATH",
+      "env NUNIT_BASE_PATH",
+      "env RCT_NO_LAUNCH_PACKAGER",
+      "env VCPKG_INSTALLATION_ROOT",
+      "env VM_ASSETS",
+      "env XCODE_26_DEVELOPER_DIR"
+    ],
+    "unexpected_missing": [],
+    "stale_allowlist": [],
+    "extra": [
+      "cmd GraphicsMagick++-config",
+      "cmd GraphicsMagick-config",
+      "cmd GraphicsMagickWand-config",
+      "cmd Magick++-config",
+      "cmd MagickCore-config",
+      "cmd MagickWand-config",
+      "cmd aarch64-apple-darwin25-c++-16",
+      "cmd aarch64-apple-darwin25-g++-16",
+      "cmd aarch64-apple-darwin25-gcc-16",
+      "cmd aarch64-apple-darwin25-gcc-ar-16",
+      "cmd aarch64-apple-darwin25-gcc-nm-16",
+      "cmd aarch64-apple-darwin25-gcc-ranlib-16",
+      "cmd aarch64-apple-darwin25-gfortran-16",
+      "cmd afcclient",
+      "cmd animate",
+      "cmd aomdec",
+      "cmd aomenc",
+      "cmd apkanalyzer",
+      "cmd applesimutils",
+      "cmd autoconf",
+      "cmd autoheader",
+      "cmd autom4te",
+      "cmd autoreconf",
+      "cmd autoscan",
+      "cmd autoupdate",
+      "cmd avdmanager",
+      "cmd benchmark_xl",
+      "cmd buildkite-agent",
+      "cmd butteraugli_main",
+      "cmd c++-16",
+      "cmd c_rehash",
+      "cmd cjxl",
+      "cmd claude",
+      "cmd clusterdb",
+      "cmd codex",
+      "cmd compare",
+      "cmd composite",
+      "cmd conjure",
+      "cmd convert",
+      "cmd cpp-16",
+      "cmd createdb",
+      "cmd createuser",
+      "cmd critcl",
+      "cmd d8",
+      "cmd decode_and_encode",
+      "cmd display",
+      "cmd display_to_hlg",
+      "cmd djxl",
+      "cmd djxl_fuzzer_corpus",
+      "cmd dropdb",
+      "cmd dropuser",
+      "cmd dtplite",
+      "cmd ecpg",
+      "cmd exr2aces",
+      "cmd exr_to_pq",
+      "cmd exrenvmap",
+      "cmd exrheader",
+      "cmd exrinfo",
+      "cmd exrmakepreview",
+      "cmd exrmaketiled",
+      "cmd exrmanifest",
+      "cmd exrmetrics",
+      "cmd exrmultipart",
+      "cmd exrmultiview",
+      "cmd exrstdattr",
+      "cmd g++-16",
+      "cmd gcc-16",
+      "cmd gcc-ar-16",
+      "cmd gcc-nm-16",
+      "cmd gcc-ranlib-16",
+      "cmd gcov-16",
+      "cmd gcov-dump-16",
+      "cmd gcov-tool-16",
+      "cmd generate_lut_template",
+      "cmd gfortran",
+      "cmd gfortran-16",
+      "cmd git-credential-manager",
+      "cmd glibtool",
+      "cmd glibtool-next-version",
+      "cmd glibtoolize",
+      "cmd gm",
+      "cmd go",
+      "cmd gofmt",
+      "cmd heif-convert",
+      "cmd heif-dec",
+      "cmd heif-enc",
+      "cmd heif-info",
+      "cmd heif-thumbnailer",
+      "cmd icc_simplify",
+      "cmd identify",
+      "cmd idevice_id",
+      "cmd idevicebackup",
+      "cmd idevicebackup2",
+      "cmd idevicebtlogger",
+      "cmd idevicecrashreport",
+      "cmd idevicedate",
+      "cmd idevicedebug",
+      "cmd idevicedebugserverproxy",
+      "cmd idevicedevmodectl",
+      "cmd idevicediagnostics",
+      "cmd ideviceenterrecovery",
+      "cmd ideviceimagemounter",
+      "cmd ideviceinfo",
+      "cmd ideviceinstaller",
+      "cmd idevicename",
+      "cmd idevicenotificationproxy",
+      "cmd idevicepair",
+      "cmd ideviceprovision",
+      "cmd idevicescreenshot",
+      "cmd idevicesetlocation",
+      "cmd idevicesyslog",
+      "cmd idle",
+      "cmd ifnames",
+      "cmd imgcmp",
+      "cmd imginfo",
+      "cmd import",
+      "cmd inetcat",
+      "cmd initdb",
+      "cmd ios-deploy",
+      "cmd iproxy",
+      "cmd jasper",
+      "cmd jdeprscan",
+      "cmd jfr",
+      "cmd jiv",
+      "cmd jmod",
+      "cmd jwebserver",
+      "cmd jxl_from_tree",
+      "cmd jxlinfo",
+      "cmd jxltran",
+      "cmd kiro-cli",
+      "cmd libdeflate-gunzip",
+      "cmd libdeflate-gzip",
+      "cmd license-plist",
+      "cmd lint",
+      "cmd local_tone_map",
+      "cmd lto-dump-16",
+      "cmd magick",
+      "cmd magick-script",
+      "cmd mint",
+      "cmd mise",
+      "cmd mkdoc",
+      "cmd mogrify",
+      "cmd montage",
+      "cmd nns",
+      "cmd nnsd",
+      "cmd nnslog",
+      "cmd ojph_compress",
+      "cmd ojph_expand",
+      "cmd page",
+      "cmd pg_amcheck",
+      "cmd pg_archivecleanup",
+      "cmd pg_basebackup",
+      "cmd pg_checksums",
+      "cmd pg_combinebackup",
+      "cmd pg_config",
+      "cmd pg_controldata",
+      "cmd pg_createsubscriber",
+      "cmd pg_ctl",
+      "cmd pg_dump",
+      "cmd pg_dumpall",
+      "cmd pg_isready",
+      "cmd pg_receivewal",
+      "cmd pg_recvlogical",
+      "cmd pg_resetwal",
+      "cmd pg_restore",
+      "cmd pg_rewind",
+      "cmd pg_test_fsync",
+      "cmd pg_test_timing",
+      "cmd pg_upgrade",
+      "cmd pg_verifybackup",
+      "cmd pg_waldump",
+      "cmd pg_walsummary",
+      "cmd pgbench",
+      "cmd plist2json",
+      "cmd plistutil",
+      "cmd pn",
+      "cmd pnpm",
+      "cmd pnpx",
+      "cmd pnx",
+      "cmd pq_to_hlg",
+      "cmd profgen",
+      "cmd psql",
+      "cmd pt",
+      "cmd pydoc",
+      "cmd python-config",
+      "cmd r8",
+      "cmd rbenv",
+      "cmd rbenv-install",
+      "cmd rbenv-uninstall",
+      "cmd reindexdb",
+      "cmd render_hlg",
+      "cmd resourceshrinker",
+      "cmd retrace",
+      "cmd ruby-build",
+      "cmd screenshot2",
+      "cmd sdkmanager",
+      "cmd setup-info-generator",
+      "cmd ssimulacra2",
+      "cmd ssimulacra_main",
+      "cmd stream",
+      "cmd swiftgen",
+      "cmd swiftlint",
+      "cmd tart-guest-agent",
+      "cmd tcldocstrip",
+      "cmd tclsh8.6",
+      "cmd texture_to_cube",
+      "cmd tone_map",
+      "cmd tuist",
+      "cmd tuist-cas-proxy",
+      "cmd vacuumdb",
+      "cmd vmaf",
+      "cmd wheel3.11",
+      "cmd wheel3.12",
+      "cmd wheel3.13",
+      "cmd wish8.6",
+      "cmd x265",
+      "cmd xyb_range",
+      "cmd zipcmp",
+      "cmd zipmerge",
+      "cmd ziptool",
+      "env CARGO_HOME",
+      "env RUSTUP_HOME"
+    ]
+  },
+  "sbom_sha256": "1cb255df7cd5221d4667d4b45807626e11a80df68ae17ebd15f08c73f280a115",
+  "native_sbom_sha256": "c4d5dacc24b53c936587210f4f7886dca4c4bd81eac07453486da555c81fa547",
+  "qualified_at": "2026-12-15T02:53:27.186522+00:00"
+}
