@@ -19,6 +19,10 @@ workflows:
         - 'google-github-actions/auth@v3'
         - 'google-github-actions/setup-gcloud@v3'
         - 'hashicorp/setup-packer@v3'
+    '.github/workflows/hosted-macos-target.yml':
+        - 'actions/checkout@v7'
+        - 'actions/download-artifact@v8'
+        - 'actions/upload-artifact@v7'
     '.github/workflows/rebuild-issues.yml':
         - 'actions/checkout@v7'
     '.github/workflows/reference.yml':
