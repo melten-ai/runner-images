@@ -2069,17 +2069,6 @@
       }
     },
     {
-      "vulnerability": "CVE-2026-56449",
-      "namespace": "nvd:cpe",
-      "reason": "Owner-approved retention (2026-11-12): preserve the exact supplier-managed or required Mac runner component httpd 2.4.67 at usr/sbin/httpd. The component remains in the runner contract or Apple-managed system image while its fixed supplier release is unavailable. Reassess when the supplier publishes a fixed release or the component is removed from the contract. https://www.cve.org/CVERecord?id=CVE-2026-56449",
-      "package": {
-        "name": "^httpd$",
-        "version": "2.4.67",
-        "type": "binary",
-        "location": "usr/sbin/httpd"
-      }
-    },
-    {
       "vulnerability": "CVE-2026-48005",
       "namespace": "nvd:cpe",
       "reason": "Owner-approved retention (2026-11-12): preserve the exact supplier-managed or required Mac runner component httpd 2.4.67 at usr/sbin/httpd. The component remains in the runner contract or Apple-managed system image while its fixed supplier release is unavailable. Reassess when the supplier publishes a fixed release or the component is removed from the contract. https://www.cve.org/CVERecord?id=CVE-2026-48005",
