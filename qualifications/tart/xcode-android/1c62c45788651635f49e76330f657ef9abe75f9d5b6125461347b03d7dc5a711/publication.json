@@ -1,0 +1,6 @@
+{
+  "status": "uploaded",
+  "input_id": "83201c0520b80165ca4bc6d90bd4ae51fb7e249177442e70f729cb68a676482a",
+  "reference": "ghcr.io/melten-ai/runner-images/macos-26-xcode-android@sha256:baaf4ef44aef797e3bebc0fc337b832edf320a117ce50ee93902a96c3a98e07f",
+  "qualification_sha256": "1c62c45788651635f49e76330f657ef9abe75f9d5b6125461347b03d7dc5a711"
+}
