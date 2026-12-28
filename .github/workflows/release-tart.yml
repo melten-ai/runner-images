@@ -27,12 +27,12 @@ jobs:
       attestations: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.13"
       - name: Import qualification evidence from the builder branch
@@ -54,14 +54,14 @@ jobs:
         run: |
           python3 cloud/linux/install-toolchains.py --host-tool grype "$RUNNER_TEMP/runner-image-tools" "$RUNNER_TEMP/grype.json"
           "$RUNNER_TEMP/runner-image-tools/bin/grype" "sbom:$BUNDLE/sbom.syft.json" --config artifacts/release/source/macos/grype.json --output json --file artifacts/release/vulnerabilities.json
-      - uses: actions/attest@v4
+      - uses: actions/attest@v4.2.2
         id: provenance
         with:
           subject-name: ${{ steps.evidence.outputs.subject }}
           subject-digest: ${{ steps.evidence.outputs.digest }}
           predicate-type: https://melten.ai/runner-images/local-build/v1
           predicate-path: artifacts/release/provenance.json
-      - uses: actions/attest-sbom@v4
+      - uses: actions/attest-sbom@v4.1.0
         id: sbom
         with:
           subject-name: ${{ steps.evidence.outputs.subject }}
@@ -87,7 +87,7 @@ jobs:
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
             git push origin --delete "$branch"
           fi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: release-diagnostics
@@ -104,7 +104,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
           persist-credentials: false

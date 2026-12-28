@@ -43,15 +43,15 @@ jobs:
       AZURE_GALLERY: ${{ vars.AZURE_GALLERY }}
       AZURE_IMAGE_DEFINITION: ${{ vars.AZURE_IMAGE_DEFINITION }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.14"
-      - uses: hashicorp/setup-packer@v3
+      - uses: hashicorp/setup-packer@v3.4.0
         with:
           version: "1.16.2"
       - name: Install verified build-host tools
@@ -59,15 +59,15 @@ jobs:
           python3 cloud/linux/install-toolchains.py --host-tool oneup "$RUNNER_TEMP/runner-image-tools" "$RUNNER_TEMP/oneup.json"
           python3 cloud/linux/install-toolchains.py --host-tool grype "$RUNNER_TEMP/runner-image-tools" "$RUNNER_TEMP/grype.json"
           echo "$RUNNER_TEMP/runner-image-tools/bin" >> "$GITHUB_PATH"
-      - uses: google-github-actions/auth@v3
+      - uses: google-github-actions/auth@v3.1.0
         if: inputs.provider == 'gcp'
         with:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
           project_id: ${{ vars.GCP_PROJECT }}
-      - uses: google-github-actions/setup-gcloud@v3
+      - uses: google-github-actions/setup-gcloud@v3.0.1
         if: inputs.provider == 'gcp'
-      - uses: azure/login@v3
+      - uses: azure/login@v3.1.1
         if: inputs.provider == 'azure'
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
@@ -97,7 +97,7 @@ jobs:
             echo "attest=false" >> "$GITHUB_OUTPUT"
             echo "SBOM is ${size} bytes and exceeds GitHub's 16 MiB attestation limit; retaining the file without an attestation bundle."
           fi
-      - uses: actions/attest@v4
+      - uses: actions/attest@v4.2.2
         if: steps.plan.outputs.needed == 'true'
         id: provenance
         with:
@@ -105,7 +105,7 @@ jobs:
           subject-digest: ${{ steps.build.outputs.digest }}
           predicate-type: https://melten.ai/runner-images/cloud-build/v1
           predicate-path: artifacts/cloud/${{ inputs.provider }}/image.json
-      - uses: actions/attest-sbom@v4
+      - uses: actions/attest-sbom@v4.1.0
         if: steps.plan.outputs.needed == 'true' && steps.sbom-size.outputs.attest == 'true'
         id: sbom
         with:
@@ -133,7 +133,7 @@ jobs:
       - name: Remove owned temporary resources and unpublished images
         if: always()
         run: python3 scripts/cloud-image.py cleanup "$PROVIDER"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: cloud-${{ inputs.provider }}-diagnostics
