@@ -1,0 +1,8 @@
+{
+  "status": "released",
+  "input_id": "91485c545d857d81816de6b1c6b38f4467d04f4ad00c3c176f1f0e87a907c1a0",
+  "image_id": "projects/melten-internal/global/images/ri-gcp-52281689308-1",
+  "source_commit": "d4302f4fc9749c784a09bb90560a2804c9ec059c",
+  "url": "https://github.com/melten-ai/runner-images/releases/tag/cloud-gcp%4026.12.12",
+  "qualification_level": "provisioning-smoke"
+}
